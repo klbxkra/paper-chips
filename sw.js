@@ -11,7 +11,7 @@
 
 // Other apps can share this web address, so only ever touch caches with our prefix
 const CACHE_PREFIX = 'tambayan-casino-';
-const CACHE_NAME = `${CACHE_PREFIX}v1`;
+const CACHE_NAME = `${CACHE_PREFIX}v2`;
 const NETWORK_TIMEOUT_MS = 4000;
 
 const FILES = [

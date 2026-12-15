@@ -37,6 +37,13 @@ test('every page has the content security policy', () => {
   }
 });
 
+test('every page opts out of forced dark mode, which would change the Color Game colours', () => {
+  for (const f of files.filter((x) => x.endsWith('.html'))) {
+    assert.match(read(f), /<meta name="color-scheme" content="dark">/, f);
+    assert.match(read(f), /<meta name="darkreader-lock">/, f);
+  }
+});
+
 test('draws come from the secure generator only', () => {
   for (const f of textFiles.filter((x) => x.endsWith('.js'))) {
     if (f === 'shared/audio.js') continue; // noise for sound effects

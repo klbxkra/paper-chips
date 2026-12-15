@@ -5,6 +5,8 @@
    ========================================================================== */
 
 :root {
+  /* Already dark: stops browsers' forced dark mode from repainting the game colours */
+  color-scheme: dark;
   --sky: #14234a;
   --sky-deep: #0b1530;
   --panel: #1f3263;
@@ -302,6 +304,7 @@ html[data-layout='short-landscape'] .chip-rail .chip { width: 48px; height: 48px
   border-radius: 1.1rem;
   background: var(--cream);
   color: var(--ink);
+  color-scheme: only light;
 }
 .dialog header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.6rem 0.6rem 0.3rem 1.1rem; }
 .dialog h2 { margin: 0; font-family: var(--sign); font-size: 1.35rem; font-weight: 900; line-height: 1.15; }
