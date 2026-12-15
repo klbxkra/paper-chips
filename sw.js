@@ -1,0 +1,180 @@
+/**
+ * TAMBAYAN CASINO — Offline service worker (adapted from Classic Arcade)
+ *
+ * Network first, with a full offline copy saved at install time. Online, files always
+ * come from the server together; offline, or when the server takes over 4 seconds, a page
+ * and everything it loads come from the offline copy, so versions never mix.
+ *
+ * Bump the number in CACHE_NAME in every change to the site: that is what tells installed
+ * copies there is an update. tests/site.test.mjs checks that FILES lists everything.
+ */
+
+// Other apps can share this web address, so only ever touch caches with our prefix
+const CACHE_PREFIX = 'tambayan-casino-';
+const CACHE_NAME = `${CACHE_PREFIX}v1`;
+const NETWORK_TIMEOUT_MS = 4000;
+
+const FILES = [
+  './',
+  './games/blackjack/app.js',
+  './games/blackjack/engine.js',
+  './games/blackjack/index.html',
+  './games/blackjack/strings.js',
+  './games/blackjack/style.css',
+  './games/classic-slot/app.js',
+  './games/classic-slot/engine.js',
+  './games/classic-slot/index.html',
+  './games/classic-slot/strings.js',
+  './games/classic-slot/style.css',
+  './games/classic-slot/symbols.js',
+  './games/color-game/app.js',
+  './games/color-game/engine.js',
+  './games/color-game/index.html',
+  './games/color-game/strings.js',
+  './games/color-game/style.css',
+  './icons/apple-touch-icon-180.png',
+  './icons/bunting.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-192.png',
+  './icons/icon-maskable-512.png',
+  './index.html',
+  './manifest.webmanifest',
+  './shared/audio.js',
+  './shared/backup.js',
+  './shared/bets.js',
+  './shared/cards.js',
+  './shared/casino.css',
+  './shared/device.js',
+  './shared/dialog.js',
+  './shared/games.js',
+  './shared/i18n.js',
+  './shared/menu.js',
+  './shared/pages.css',
+  './shared/rng.js',
+  './shared/settings.js',
+  './shared/shell.js',
+  './shared/stats.js',
+  './shared/storage.js',
+  './shared/strings.js',
+  './shared/toast.js',
+  './shared/update.js',
+  './shared/wallet.js',
+  './stats.html',
+];
+
+const isCacheable = (res) => res && res.ok && res.type === 'basic' && !res.redirected;
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // All or nothing: a failed download keeps the old version and is retried later
+    await Promise.all(FILES.map(async (url) => {
+      const res = await fetch(new Request(url, { cache: 'reload' }));
+      if (!isCacheable(res)) throw new Error(`Could not save ${url}`);
+      await cache.put(url, res);
+    }));
+    if (!self.registration.active) await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+      .map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+async function fromCache(request) {
+  const cache = await caches.open(CACHE_NAME);
+  const hit = await cache.match(request, { ignoreSearch: true });
+  if (hit) return hit;
+  // Directory URLs (…/games/hangman/) fall back to their index.html
+  if (request.mode === 'navigate') {
+    const url = new URL(request.url);
+    if (url.pathname.endsWith('/')) {
+      return cache.match(new URL('index.html', url).href);
+    }
+  }
+  return undefined;
+}
+
+async function fromNetwork(request) {
+  const isNavigation = request.mode === 'navigate';
+  // 'no-cache' revalidates with the server (cheap 304s) instead of trusting a stale
+  // HTTP-cached copy. Navigation requests can't be re-initialised, so use their URL.
+  let response = await fetch(
+    isNavigation
+      ? new Request(request.url, { cache: 'no-cache', credentials: 'same-origin' })
+      : new Request(request, { cache: 'no-cache' })
+  );
+  // GitHub Pages redirects folder URLs without a trailing slash; a redirected response
+  // can't answer a navigation, so let the browser follow the redirect itself.
+  if (isNavigation && response.redirected) {
+    response = await fetch(request);
+  }
+  return response;
+}
+
+function offlineResponse() {
+  return new Response('Offline and not saved for offline play yet.', {
+    status: 503,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}
+
+// Pages whose HTML came from the offline copy (no connection, or the server was too
+// slow). Everything such a page loads also comes from the offline copy, so a page
+// never mixes files from two versions.
+const pagesOnOfflineCopy = new Set();
+
+async function handleNavigation(event) {
+  const { request } = event;
+  const network = fromNetwork(request);
+  network.catch(() => {}); // a late failure after the offline copy answered is fine
+  let timer;
+  const slow = new Promise((resolve) => {
+    timer = setTimeout(() => resolve('slow'), NETWORK_TIMEOUT_MS);
+  });
+  const useOfflineCopy = async () => {
+    const cached = await fromCache(request);
+    if (cached && event.resultingClientId) pagesOnOfflineCopy.add(event.resultingClientId);
+    return cached;
+  };
+  try {
+    const first = await Promise.race([network, slow]);
+    if (first !== 'slow') return first;
+    return (await useOfflineCopy()) || (await network);
+  } catch {
+    return (await useOfflineCopy()) || offlineResponse();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function handleFile(event) {
+  const { request } = event;
+  if (pagesOnOfflineCopy.has(event.clientId)) {
+    const cached = await fromCache(request);
+    if (cached) return cached;
+  }
+  try {
+    return await fromNetwork(request);
+  } catch {
+    return (await fromCache(request)) || offlineResponse();
+  }
+}
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+  if (new URL(request.url).origin !== self.location.origin) return;
+  event.respondWith(request.mode === 'navigate' ? handleNavigation(event) : handleFile(event));
+});

@@ -1,0 +1,26 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/*.test.mjs
+      # Installed copies only learn about an update when the version in sw.js changes
+      - name: Service worker version bumped
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          git cat-file -e "$BASE^{commit}" 2>/dev/null || exit 0
+          git diff --name-only "$BASE" HEAD | grep -qE '^(index\.html|stats\.html|manifest\.webmanifest|shared/|games/|icons/)' || exit 0
+          git diff "$BASE" HEAD -- sw.js | grep -qE '^\+const CACHE_NAME' && exit 0
+          echo "::error file=sw.js::Site files changed. Run: node tools/update-sw.mjs"
+          exit 1

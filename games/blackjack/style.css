@@ -1,0 +1,36 @@
+/* BLACKJACK — green felt */
+.game-blackjack { background: radial-gradient(ellipse at 50% 35%, #1a7a52 0%, #0c4a33 60%, #07301f 100%) fixed; }
+.game-blackjack .head-btn { background: #0a3d2a; }
+.game-blackjack .head-btn svg { fill: #0a3d2a; }
+.game-blackjack .btn:not(.btn-main) { background: #0a3d2a; }
+
+.stage {
+  --card-w: min(calc((var(--stage-h) - 5.4rem) / 2.95), calc(var(--stage-w) * 0.24), 104px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.seat { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-width: 0; }
+.seat-top { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 1.9rem; font-size: 1.02rem; font-weight: 800; }
+.sum { min-width: 2.3rem; padding: 0.05rem 0.5rem; border-radius: 0.6rem; background: var(--cream); color: var(--ink); font-size: 1.25rem; font-weight: 900; line-height: 1.35; text-align: center; }
+.sum:empty { display: none; }
+.cards { display: flex; justify-content: center; min-height: calc(var(--card-w) * 1.4); }
+.cards .card + .card { margin-left: calc(var(--card-w) * -0.46); }
+.cards .card.is-new { animation: deal 260ms ease-out; }
+@keyframes deal { from { opacity: 0; transform: translate(60%, -70%) rotate(12deg); } }
+.cards.is-empty::before { content: ''; width: var(--card-w); height: calc(var(--card-w) * 1.4); border: 2px dashed rgba(255, 255, 255, 0.28); border-radius: calc(var(--card-w) * 0.1); }
+
+.hands { display: flex; justify-content: space-around; gap: 0.4rem; }
+.hands .seat { flex: 1; padding: 0.25rem 0.1rem; border-radius: 0.9rem; }
+.stage.is-split { --card-w: min(calc((var(--stage-h) - 6.6rem) / 2.95), calc(var(--stage-w) * 0.175), 84px); }
+.stage.is-split .cards .card + .card { margin-left: calc(var(--card-w) * -0.63); }
+.stage.is-split .hands .seat { background: rgba(0, 0, 0, 0.2); }
+.stage.is-split .hands .seat.is-active { background: rgba(0, 0, 0, 0.35); box-shadow: inset 0 0 0 0.22rem var(--marigold); }
+.stage.is-split .hands .seat-top { flex-wrap: wrap; gap: 0.2rem 0.4rem; }
+.seat-bet { display: inline-flex; align-items: center; gap: 0.3rem; font-variant-numeric: tabular-nums; }
+.tag { padding: 0.05rem 0.55rem; border-radius: 0.6rem; background: var(--ink); color: #fff; font-size: 1rem; }
+.tag.is-win, .tag.is-blackjack { background: var(--marigold); color: var(--ink); }
+
+.moves { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.moves .btn { min-height: max(56px, 3.4rem); font-size: 1.25rem; }
+.btn-clear { min-width: 6rem; }

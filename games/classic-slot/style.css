@@ -1,0 +1,44 @@
+/* PERYA 7s — a painted fairground cabinet */
+.game-classic-slot { background: linear-gradient(#5a1620 0%, #2a0a16 100%) fixed; }
+.game-classic-slot .head-btn { background: #7d2430; }
+.game-classic-slot .head-btn svg { fill: #7d2430; }
+.game-classic-slot .step { background: #8f2b38; }
+
+.stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; }
+
+.pay-table { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1.2rem; }
+.pay-row { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; font-weight: 800; }
+.pay-row > span { display: flex; align-items: center; white-space: nowrap; }
+.pay-row svg { width: 1.7rem; height: 1.7rem; }
+.pay-row small { margin-right: 0.3rem; font-size: 0.82rem; }
+.pay-row b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.pay-row.is-wide { grid-column: 1 / -1; justify-content: center; gap: 0.7rem; }
+.pay-row.is-hit { border-radius: 0.3rem; background: var(--marigold); box-shadow: 0 0 0 0.18rem var(--marigold); color: var(--ink); }
+.dialog .pay-row svg { width: 2.1rem; height: 2.1rem; }
+
+/* Pay board above the reels when there is room for it */
+.board { display: none; width: 100%; max-width: 26rem; padding: 0.5rem 0.8rem; border: 0.2rem solid var(--marigold); border-radius: 0.8rem; background: #3a0d18; }
+.stage.is-tall .board { display: block; }
+.board .pay-row svg { width: 1.5rem; height: 1.5rem; }
+
+.cabinet {
+  position: relative;
+  display: flex;
+  gap: calc(var(--cell) * 0.07);
+  padding: calc(var(--cell) * 0.12);
+  border-radius: calc(var(--cell) * 0.2);
+  background: var(--marigold);
+  box-shadow: inset 0 -0.35rem 0 var(--marigold-deep), 0 0.5rem 1.4rem rgba(0, 0, 0, 0.45);
+}
+.reel { position: relative; width: var(--cell); height: calc(var(--cell) * 2.5); overflow: hidden; border-radius: calc(var(--cell) * 0.08); background: var(--cream); }
+/* Three quarters of the neighbouring symbols shows above and below the line */
+.strip { position: absolute; top: calc(var(--cell) * -0.25); left: 0; width: 100%; will-change: transform; }
+.cell { display: flex; align-items: center; justify-content: center; width: var(--cell); height: var(--cell); }
+.cell svg { width: 80%; height: 80%; }
+.reel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(42, 10, 22, 0.55), transparent 28%, transparent 72%, rgba(42, 10, 22, 0.55)); pointer-events: none; }
+.line-mark { position: absolute; top: 50%; width: 0; height: 0; margin-top: calc(var(--cell) * -0.11); border: calc(var(--cell) * 0.11) solid transparent; z-index: 2; }
+.line-mark.is-left { left: 0; border-left-color: var(--red); }
+.line-mark.is-right { right: 0; border-right-color: var(--red); }
+.cell.is-hit { background: #ffe08a; }
+.cell.is-hit svg { animation: hit 620ms ease-in-out 3; }
+@keyframes hit { 50% { transform: scale(1.16); } }

@@ -1,0 +1,70 @@
+/* Menu and Stats screens */
+.page { padding: 0 var(--safe-right) calc(1.2rem + var(--safe-bottom)) var(--safe-left); }
+.page > main, .menu-nav, .page #wallet { width: 100%; max-width: 40rem; margin: 0 auto; }
+
+/* ---------- Menu ---------- */
+/* Banderitas: fiesta bunting across the top */
+.bunting {
+  height: calc(2.1rem + var(--safe-top));
+  background: url("../icons/bunting.svg") repeat-x center bottom / auto 2.1rem;
+}
+.menu-head { padding: 0.5rem 1rem 0.8rem; text-align: center; }
+.menu-head h1 {
+  margin: 0;
+  color: var(--marigold);
+  font-family: var(--sign);
+  font-size: 2.55rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  text-shadow: 0 0.09em 0 var(--red), 0 0.15em 0 #7d120c;
+}
+.menu-head h1 span { display: block; color: var(--cream); font-size: 0.62em; letter-spacing: 0.2em; margin: 0.32em -0.2em 0 0; text-transform: uppercase; text-shadow: none; }
+.menu-head p { margin: 0.5rem 0 0; font-weight: 700; }
+
+.games { display: grid; gap: 0.7rem; padding: 0.8rem 0.6rem; }
+.poster {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 6.4rem;
+  padding: 0.5rem 1rem 0.7rem 0.7rem;
+  border-radius: 1.1rem;
+  background: var(--poster);
+  box-shadow: inset 0 -0.35rem 0 rgba(0, 0, 0, 0.25);
+  color: #fff;
+  text-decoration: none;
+}
+.poster:active { transform: translateY(2px); }
+.poster svg { flex: none; width: 5.6rem; height: 5.6rem; }
+.poster span { min-width: 0; }
+.poster b { display: block; font-family: var(--sign); font-size: 1.6rem; font-weight: 900; line-height: 1.1; }
+.poster small { display: block; margin-top: 0.2rem; font-size: 1rem; font-weight: 600; line-height: 1.25; }
+.poster-classic-slot { --poster: #b3261e; }
+.poster-color-game { --poster: #0b6f78; }
+.poster-blackjack { --poster: #187044; }
+@media (min-width: 600px) { .games { grid-template-columns: 1fr 1fr; } }
+
+.menu-nav { display: flex; gap: 0.6rem; padding: 0 0.6rem; }
+.menu-nav .btn { flex: 1; min-height: 3.4rem; }
+.lang-pick { width: max-content; margin: 1rem auto 0; background: var(--panel); }
+.lang-pick button { min-width: 7rem; color: var(--cream); }
+
+/* ---------- Stats ---------- */
+.stats-page > main { padding: 0 0.8rem; }
+.head-space { width: 4.5rem; flex: 0 1 auto; }
+.kept { margin: 0.4rem 0 0.8rem; padding: 1rem; border-radius: 1.1rem; background: var(--cream); color: var(--ink); text-align: center; }
+.kept h2 { margin: 0; font-size: 1.15rem; }
+.kept strong { display: block; color: #17733a; font-size: 2.9rem; font-weight: 900; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.kept p { margin: 0.3rem 0 0; }
+.stats-page main > h2 { margin: 1.5rem 0 0.5rem; font-size: 1.25rem; font-weight: 900; }
+dl { margin: 0; }
+dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-bottom: 1px solid var(--line); }
+dl > div:last-child { border-bottom: 0; }
+dt { color: var(--cream-dim); font-weight: 600; }
+dd { margin: 0; font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.game-card { margin-bottom: 0.7rem; padding: 0.7rem 1rem 0.4rem; border-radius: 1rem; background: var(--panel); }
+.game-card h3 { margin: 0 0 0.1rem; font-size: 1.2rem; font-weight: 900; }
+.save-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.save-row .btn { flex: 1 1 8rem; }
+.save-row .btn-danger { flex-basis: 100%; margin-top: 0.6rem; }
