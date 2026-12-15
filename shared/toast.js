@@ -1,5 +1,5 @@
 /**
- * TAMBAYAN CASINO — Small notices
+ * PAPER CHIPS — Small notices
  */
 
 let stack = null;

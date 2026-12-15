@@ -18,8 +18,8 @@ const page = (title) => `<!DOCTYPE html>
   <meta name="darkreader-lock">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Tambayan">
-  <title>${title} | Tambayan Casino</title>
+  <meta name="apple-mobile-web-app-title" content="Paper Chips">
+  <title>${title} | Paper Chips</title>
   <link rel="icon" href="../../icons/icon-192.png">
   <link rel="apple-touch-icon" href="../../icons/apple-touch-icon-180.png">
   <link rel="manifest" href="../../manifest.webmanifest">

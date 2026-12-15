@@ -1,4 +1,4 @@
-# Tambayan Casino
+# Paper Chips
 
 Casino games with free play chips, for phones. No ads, accounts, purchases or links to other
 sites, and it works offline. Plain JavaScript with no build step or dependencies. English and
@@ -15,7 +15,7 @@ More games are planned.
 ## Run it
 
 ```bash
-python -m http.server 8000
+python tools/serve.py
 ```
 
 Open `http://localhost:8000`. To try it on a phone on the same Wi-Fi, open the computer's address

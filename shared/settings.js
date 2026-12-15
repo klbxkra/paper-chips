@@ -1,4 +1,4 @@
-/** TAMBAYAN CASINO — Settings dialog, opened from the menu and every game. */
+/** PAPER CHIPS — Settings dialog, opened from the menu and every game. */
 import { audio, canVibrate } from './audio.js';
 import { openDialog } from './dialog.js';
 import { LANGS, getLang, setLang, t } from './i18n.js';

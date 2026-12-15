@@ -1,5 +1,5 @@
 /**
- * TAMBAYAN CASINO — Playing cards
+ * PAPER CHIPS — Playing cards
  *
  * A card is a number 0..51: suit = floor(id / 13) (0 ♠, 1 ♥, 2 ♦, 3 ♣) and
  * rank = id % 13 + 1 (1 = Ace … 13 = King). Games with several decks repeat the numbers.

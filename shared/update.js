@@ -1,5 +1,5 @@
 /**
- * TAMBAYAN CASINO — Offline support and updates
+ * PAPER CHIPS — Offline support and updates
  *
  * Every page registers the service worker and checks for a new version on load, when
  * the app comes back to the front, and every 30 minutes. A new version waits: the menu

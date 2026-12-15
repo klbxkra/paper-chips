@@ -1,4 +1,4 @@
-/** TAMBAYAN CASINO — Stats screen */
+/** PAPER CHIPS — Stats screen */
 import { applyBackup, parseBackup, saveBackupFile } from './backup.js';
 import { openDialog } from './dialog.js';
 import { GAMES, nameKey } from './games.js';

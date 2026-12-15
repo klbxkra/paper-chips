@@ -1,5 +1,5 @@
 /**
- * TAMBAYAN CASINO — Back up and restore
+ * PAPER CHIPS — Back up and restore
  *
  * A backup is a small JSON file with everything saved under `tambayan:`. On iPhone,
  * Safari and the home-screen app keep separate records, so this also moves them across.
@@ -24,7 +24,7 @@ export function collectBackup() {
 /** Share sheet on phones that have one, otherwise a download. Returns false if cancelled. */
 export async function saveBackupFile() {
   const backup = collectBackup();
-  const name = `tambayan-backup-${backup.exportedAt.slice(0, 10)}.json`;
+  const name = `paper-chips-backup-${backup.exportedAt.slice(0, 10)}.json`;
   const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
   try {
     const file = new File([blob], name, { type: 'application/json' });

@@ -1,5 +1,5 @@
 /**
- * TAMBAYAN CASINO — English / Tagalog
+ * PAPER CHIPS — English / Tagalog
  *
  * Text lives in shared/strings.js and each game's strings.js as { en: {…}, tl: {…} }.
  * t(key, { n: 5 }) fills {n}. In HTML, a data-t attribute sets an element's text.

@@ -1,5 +1,5 @@
 /**
- * TAMBAYAN CASINO — Dialogs
+ * PAPER CHIPS — Dialogs
  *
  * openDialog() resolves with the chosen button's value, or null if it was closed.
  * `body` is HTML from our own text files or an element; never pass player input.

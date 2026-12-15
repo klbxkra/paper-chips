@@ -1,7 +1,7 @@
 {
   "id": "./index.html",
-  "name": "Tambayan Casino",
-  "short_name": "Tambayan",
+  "name": "Paper Chips",
+  "short_name": "Paper Chips",
   "description": "Casino games with free play chips. No ads, no purchases, works offline.",
   "start_url": "./index.html",
   "scope": "./",

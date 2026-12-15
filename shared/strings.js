@@ -1,7 +1,7 @@
 /** Text used by more than one screen. Keep en and tl in step (tests check this). */
 export const STRINGS = {
   en: {
-    'app.name': 'Tambayan Casino',
+    'app.name': 'Paper Chips',
     'app.tagline': 'Free chips. No ads. No real money.',
     'game.classic-slot': 'Perya 7s',
     'game.color-game': 'Color Game',
@@ -77,11 +77,11 @@ export const STRINGS = {
     'stats.backedUp': 'Backup saved',
     'stats.restoreAsk': 'This replaces the chips and stats on this phone with the ones in the backup.',
     'stats.restoreYes': 'Replace',
-    'stats.badFile': 'That file is not a Tambayan Casino backup.',
+    'stats.badFile': 'That file is not a Paper Chips backup.',
   },
 
   tl: {
-    'app.name': 'Tambayan Casino',
+    'app.name': 'Paper Chips',
     'app.tagline': 'Libreng chips. Walang ads. Walang totoong pera.',
     'game.classic-slot': 'Perya 7s',
     'game.color-game': 'Color Game',
@@ -157,6 +157,6 @@ export const STRINGS = {
     'stats.backedUp': 'Na-save ang backup',
     'stats.restoreAsk': 'Papalitan ng nasa backup ang chips at record sa teleponong ito.',
     'stats.restoreYes': 'Palitan',
-    'stats.badFile': 'Hindi ito backup ng Tambayan Casino.',
+    'stats.badFile': 'Hindi ito backup ng Paper Chips.',
   },
 };

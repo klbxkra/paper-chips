@@ -1,5 +1,5 @@
 /**
- * TAMBAYAN CASINO — The frame around every game
+ * PAPER CHIPS — The frame around every game
  *
  *   const game = startGame({ id: 'blackjack', strings: STRINGS });
  *   game.stage      put the table / reels here; CSS gets --stage-w and --stage-h in px

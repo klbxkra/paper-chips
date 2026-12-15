@@ -1,5 +1,5 @@
 /**
- * TAMBAYAN CASINO — Random draws
+ * PAPER CHIPS — Random draws
  *
  * Every game draws from `secureRandom`, the phone's cryptographic generator. Nothing
  * here (or in any game) looks at the balance, the bet size or past results.

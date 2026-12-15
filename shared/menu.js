@@ -1,4 +1,4 @@
-/** TAMBAYAN CASINO — Menu screen */
+/** PAPER CHIPS — Menu screen */
 import { audio } from './audio.js';
 import { GAMES, nameKey } from './games.js';
 import { LANGS, getLang, setLang, t } from './i18n.js';

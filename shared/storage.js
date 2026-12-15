@@ -1,10 +1,11 @@
 /**
- * TAMBAYAN CASINO — Saved data and settings
+ * PAPER CHIPS — Saved data and settings
  *
  * Everything is kept in this browser's localStorage under `tambayan:`. If storage is
  * unavailable (private browsing), values last until the page closes.
  */
 
+// The app's first name. Never change it: saved chips and stats would disappear.
 export const PREFIX = 'tambayan:';
 const memory = new Map();
 

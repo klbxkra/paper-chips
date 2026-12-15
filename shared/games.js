@@ -1,5 +1,5 @@
 /**
- * TAMBAYAN CASINO — List of games
+ * PAPER CHIPS — List of games
  *
  * The menu, the Stats page and the help pages all read from here. `returnPct` is the
  * long-run return shown to players: tests/odds.test.mjs recalculates it and fails if

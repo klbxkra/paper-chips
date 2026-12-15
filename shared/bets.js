@@ -1,5 +1,5 @@
 /**
- * TAMBAYAN CASINO — Choosing a bet
+ * PAPER CHIPS — Choosing a bet
  *
  * createChipRail: a row of five chips. Games either add the tapped chip to the bet
  * (onTap) or keep one selected for placing on the table (select: true).

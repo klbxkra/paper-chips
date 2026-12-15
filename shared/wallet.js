@@ -1,5 +1,5 @@
 /**
- * TAMBAYAN CASINO — Play chips
+ * PAPER CHIPS — Play chips
  *
  * One balance shared by every game. Chips are free and have no value: there is no way
  * to buy them, sell them or send them.

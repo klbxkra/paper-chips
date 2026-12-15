@@ -1,5 +1,5 @@
 /**
- * TAMBAYAN CASINO — Sound effects, made on the spot with the Web Audio API
+ * PAPER CHIPS — Sound effects, made on the spot with the Web Audio API
  * (no sound files). Adapted from Classic Arcade. A game can add its own with
  * audio.register({ name(tools) { … } }).
  */

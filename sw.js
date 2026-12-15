@@ -1,5 +1,5 @@
 /**
- * TAMBAYAN CASINO — Offline service worker (adapted from Classic Arcade)
+ * PAPER CHIPS — Offline service worker (adapted from Classic Arcade)
  *
  * Network first, with a full offline copy saved at install time. Online, files always
  * come from the server together; offline, or when the server takes over 4 seconds, a page
@@ -10,8 +10,9 @@
  */
 
 // Other apps can share this web address, so only ever touch caches with our prefix
+// (the app's first name, kept so old copies still get cleaned up).
 const CACHE_PREFIX = 'tambayan-casino-';
-const CACHE_NAME = `${CACHE_PREFIX}v2`;
+const CACHE_NAME = `${CACHE_PREFIX}v3`;
 const NETWORK_TIMEOUT_MS = 4000;
 
 const FILES = [

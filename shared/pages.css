@@ -13,13 +13,13 @@
   margin: 0;
   color: var(--marigold);
   font-family: var(--sign);
-  font-size: 2.55rem;
+  font-size: min(2.9rem, 13.2vw);
   font-weight: 900;
   letter-spacing: -0.02em;
   line-height: 0.95;
   text-shadow: 0 0.09em 0 var(--red), 0 0.15em 0 #7d120c;
 }
-.menu-head h1 span { display: block; color: var(--cream); font-size: 0.62em; letter-spacing: 0.2em; margin: 0.32em -0.2em 0 0; text-transform: uppercase; text-shadow: none; }
+.menu-head h1 span { color: var(--cream); }
 .menu-head p { margin: 0.5rem 0 0; font-weight: 700; }
 
 .games { display: grid; gap: 0.7rem; padding: 0.8rem 0.6rem; }
