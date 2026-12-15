@@ -1,6 +1,7 @@
 /** COLOR GAME — screen */
 import { audio } from '../../shared/audio.js';
-import { chipEl, createChipRail } from '../../shared/bets.js';
+import { createChipRail, stackEl } from '../../shared/bets.js';
+import { throwCoins } from '../../shared/fx.js';
 import { chips, t } from '../../shared/i18n.js';
 import { motion, startGame, wait } from '../../shared/shell.js';
 import { storage } from '../../shared/storage.js';
@@ -9,7 +10,7 @@ import { COLORS, roll, settle } from './engine.js';
 import { STRINGS } from './strings.js';
 
 const ID = 'color-game';
-const TIMES = [1000, 1350, 1700];
+const TIMES = [1150, 1500, 1850];
 const game = startGame({ id: ID, strings: STRINGS });
 wallet.refundOpen(ID);
 
@@ -37,9 +38,8 @@ const SHAPES = {
 const DARK_SHAPE = ['yellow', 'white', 'pink'];
 const shape = (c) => `<svg viewBox="0 0 24 24" fill="${DARK_SHAPE.includes(c) ? '#1c1a2b' : '#fff'}" aria-hidden="true">${SHAPES[c]}</svg>`;
 
-const dieHtml = `<div class="die"><div class="cube">${COLORS.map((c) => `<div class="face c-${c}">${shape(c)}</div>`).join('')}</div></div>`;
 game.stage.innerHTML = `
-  <div class="dice" role="img">${dieHtml.repeat(3)}</div>
+  <div class="tray"><div class="dice" role="img">${'<div class="die"><i class="die-shadow"></i><i class="die-pic"></i></div>'.repeat(3)}</div></div>
   <div class="mat">${COLORS.map((c) => `
     <button type="button" class="spot c-${c}" data-color="${c}">
       <span class="spot-name">${shape(c)}${t(`cg.${c}`)}</span><span class="spot-bet"></span>
@@ -53,6 +53,7 @@ const spots = Object.fromEntries([...mat.children].map((el) => [el.dataset.color
 /* ---------- Bets ---------- */
 let bets = {};
 let busy = false;
+let endShow = () => {}; // clears the last win's coins
 const total = () => Object.values(bets).reduce((a, b) => a + b, 0);
 
 const rail = createChipRail({ select: true });
@@ -73,8 +74,11 @@ function clearResult() {
 function renderBets() {
   for (const c of COLORS) {
     const holder = spots[c].querySelector('.spot-bet');
-    holder.innerHTML = '';
-    if (bets[c]) holder.append(chipEl(bets[c]));
+    // Only redraw a bet that changed, so the other stacks stay still
+    if (holder.dataset.bet !== String(bets[c] || 0)) {
+      holder.dataset.bet = String(bets[c] || 0);
+      holder.replaceChildren(...(bets[c] ? [stackEl(bets[c])] : []));
+    }
     spots[c].setAttribute('aria-label', `${t(`cg.${c}`)}${bets[c] ? `, ${t('bet')} ${chips(bets[c])}` : ''}`);
   }
   clearBtn.disabled = busy || total() === 0;
@@ -107,17 +111,69 @@ clearBtn.addEventListener('click', () => {
 });
 
 /* ---------- Dice ---------- */
-// Turn (x, y) that brings each face of the cube to the front, in COLORS order
-const TURNS = [[0, 0], [0, 180], [0, -90], [0, 90], [-90, 0], [90, 0]];
-const angles = [[0, 0], [0, 0], [0, 0]];
+// Pictures of one die: a loop of it tumbling, its last turn for each colour, and lying still
+const LOOP = 12;
+const LAST = 7;
+const LAST_MS = 300;
+const SHEETS = ['dice-loop', 'dice-last', 'dice-rest'];
+for (const name of SHEETS) new Image().src = new URL(`./art/${name}.webp`, import.meta.url).href;
 
-function turnDie(i, color, ms) {
-  const [x, y] = TURNS[COLORS.indexOf(color)];
-  const onward = (now, target, spins) => (Math.ceil(now / 360) + spins) * 360 + target;
-  angles[i] = ms ? [onward(angles[i][0], x, 2), onward(angles[i][1], y, 1 + i)] : [x, y];
-  const cube = dieEls[i].firstElementChild;
-  cube.style.transition = ms ? `transform ${ms}ms cubic-bezier(0.2, 0.7, 0.25, 1)` : 'none';
-  cube.style.transform = `translateZ(calc(var(--die) / -2)) rotateX(${angles[i][0]}deg) rotateY(${angles[i][1]}deg)`;
+const percent = (i, count) => `${(i / (count - 1)) * 100}%`;
+function drawDie(i, sheet, col, cols, row = 0, rows = 1) {
+  const pic = dieEls[i].lastElementChild;
+  pic.className = `die-pic ${sheet}`;
+  pic.style.backgroundPosition = `${percent(col, cols)} ${rows > 1 ? percent(row, rows) : '0'}`;
+}
+
+function restDie(i, color) {
+  drawDie(i, 'dice-rest', COLORS.indexOf(color), COLORS.length);
+  placeDie(i, 0, 0);
+}
+
+/** `up` is the height above the table and `side` the way still to go, both in die sizes. */
+function placeDie(i, up, side) {
+  const [shadow, pic] = dieEls[i].children;
+  pic.style.transform = `translate(${side * 100}%, ${-up * 100}%)`;
+  shadow.style.transform = `translateX(${side * 100}%) scale(${1 + up * 0.4})`;
+  shadow.style.opacity = String(Math.max(0.15, 1 - up * 0.8));
+}
+
+// When the die touches the table (as a share of the throw) and how high it bounces after
+const BOUNCES = [[0, 0.42, 1.5], [0.42, 0.76, 0.5], [0.76, 1, 0.14]];
+
+/** Throw die `i`; it comes to rest on `color` after `ms`. */
+function throwDie(i, color, ms) {
+  if (ms < LAST_MS) return wait(ms).then(() => restDie(i, color));
+  const from = [-1.5, 0.4, 1.6][i];
+  const turn = i * 4;
+  return new Promise((resolve) => {
+    let start = 0;
+    let touched = 0;
+    const step = (now) => {
+      start ||= now;
+      const at = now - start;
+      if (at >= ms) {
+        restDie(i, color);
+        audio.play('dieLand');
+        resolve();
+        return;
+      }
+      const p = at / ms;
+      const n = BOUNCES.findIndex(([, end]) => p < end);
+      const [a, b, high] = BOUNCES[n];
+      const q = (p - a) / (b - a);
+      if (n > touched) {
+        touched = n;
+        audio.play('dieLand');
+      }
+      placeDie(i, high * (n ? 4 * q * (1 - q) : 1 - q * q), from * (1 - p) ** 2);
+      const left = ms - at;
+      if (left > LAST_MS) drawDie(i, 'dice-loop', (Math.floor(at / 36) + turn) % LOOP, LOOP);
+      else drawDie(i, 'dice-last', Math.min(LAST - 1, Math.floor((1 - left / LAST_MS) * LAST)), LAST, COLORS.indexOf(color), COLORS.length);
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
 }
 
 const describeDice = (dice) => diceEl.setAttribute('aria-label', dice.map((d) => t(`cg.${d}`)).join(', '));
@@ -133,6 +189,7 @@ async function play() {
     return;
   }
   busy = true;
+  endShow();
   renderBets();
   if (!(await game.allow(staked))) {
     busy = false;
@@ -151,14 +208,7 @@ async function play() {
   rail.setDisabled(true);
   game.say(t('cg.rolling'));
   audio.play('diceRoll');
-  const times = TIMES.map(motion);
-  dice.forEach((color, i) => turnDie(i, color, times[i]));
-  let shown = 0;
-  for (const ms of times) {
-    await new Promise((resolve) => setTimeout(resolve, ms - shown));
-    shown = ms;
-    audio.play('dieLand');
-  }
+  await Promise.all(dice.map((color, i) => throwDie(i, color, motion(TIMES[i]))));
   describeDice(dice);
   await wait(150);
 
@@ -179,6 +229,7 @@ async function play() {
   if (result.payout > staked) {
     game.say(t('cg.win', { n }), 'win');
     audio.play('win');
+    endShow = throwCoins(diceEl, 16);
   } else if (result.payout === staked) game.say(t('cg.even', { n }));
   else if (result.payout > 0) game.say(t('cg.part', { n, m: chips(staked) }));
   else game.say(t('cg.none'));
@@ -191,6 +242,13 @@ async function play() {
 
 rollBtn.addEventListener('click', play);
 game.onKey({ Space: play, enter: play });
+// On a low table the dice tray gets shorter so the chips fit under the names
+function fit() {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  game.stage.classList.toggle('is-low', game.stage.clientHeight < 20 * rem);
+}
+game.stage.addEventListener('stagesize', fit);
+fit();
 window.addEventListener('tambayan:wallet', () => {
   if (!busy) rail.render();
 });
@@ -202,7 +260,7 @@ if (saved && typeof saved === 'object') {
   if (total() > wallet.balance) bets = {};
 }
 const first = ['red', 'yellow', 'blue'];
-first.forEach((c, i) => turnDie(i, c, 0));
+first.forEach((c, i) => restDie(i, c));
 describeDice(first);
 renderBets();
 sayTotal();

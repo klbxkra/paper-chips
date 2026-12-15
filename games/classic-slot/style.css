@@ -1,44 +1,106 @@
-/* PERYA 7s — a painted fairground cabinet */
-.game-classic-slot { background: linear-gradient(#5a1620 0%, #2a0a16 100%) fixed; }
-.game-classic-slot .head-btn { background: #7d2430; }
-.game-classic-slot .head-btn svg { fill: #7d2430; }
-.game-classic-slot .step { background: #8f2b38; }
-
+/* PERYA 7s — a gold cabinet in a grand casino hall.
+   Pictures are in ./art. --cell is the width of one reel; the frame picture was drawn
+   for a 0.19 edge, 0.05 between reels and a window 2.5 symbols tall. */
 .stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; }
 
+/* ---------- Symbols ---------- */
+.sym { display: block; width: 100%; height: 100%; background: center / contain no-repeat; }
+.sym-seven { background-image: url('./art/seven.webp'); }
+.sym-bar { background-image: url('./art/bar.webp'); }
+.sym-parol { background-image: url('./art/parol.webp'); }
+.sym-bell { background-image: url('./art/bell.webp'); }
+.sym-mango { background-image: url('./art/mango.webp'); }
+.sym-kalamansi { background-image: url('./art/kalamansi.webp'); }
+.is-fast .sym-seven { background-image: url('./art/seven-blur.webp'); }
+.is-fast .sym-bar { background-image: url('./art/bar-blur.webp'); }
+.is-fast .sym-parol { background-image: url('./art/parol-blur.webp'); }
+.is-fast .sym-bell { background-image: url('./art/bell-blur.webp'); }
+.is-fast .sym-mango { background-image: url('./art/mango-blur.webp'); }
+.is-fast .sym-kalamansi { background-image: url('./art/kalamansi-blur.webp'); }
+
+/* ---------- Pays ---------- */
 .pay-table { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem 1.2rem; }
 .pay-row { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; font-weight: 800; }
 .pay-row > span { display: flex; align-items: center; white-space: nowrap; }
-.pay-row svg { width: 1.7rem; height: 1.7rem; }
+.pay-row .sym { width: 1.8rem; height: 1.8rem; }
 .pay-row small { margin-right: 0.3rem; font-size: 0.82rem; }
 .pay-row b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 .pay-row.is-wide { grid-column: 1 / -1; justify-content: center; gap: 0.7rem; }
-.pay-row.is-hit { border-radius: 0.3rem; background: var(--marigold); box-shadow: 0 0 0 0.18rem var(--marigold); color: var(--ink); }
-.dialog .pay-row svg { width: 2.1rem; height: 2.1rem; }
+.board .pay-row b { color: #ffd873; }
+.pay-row.is-hit, .board .pay-row.is-hit b { color: #3d1203; }
+.pay-row.is-hit { border-radius: 0.3rem; background: linear-gradient(#ffe98f, #ffb81c); box-shadow: 0 0 0 0.18rem #ffcf4d, 0 0 1rem rgba(255, 200, 60, 0.8); }
+.dialog .pay-table { grid-template-columns: 1fr; }
+.dialog .pay-row { max-width: 16rem; }
+.dialog .pay-row.is-wide { justify-content: space-between; }
+.dialog .pay-row .sym { width: 2.4rem; height: 2.4rem; }
 
 /* Pay board above the reels when there is room for it */
-.board { display: none; width: 100%; max-width: 26rem; padding: 0.5rem 0.8rem; border: 0.2rem solid var(--marigold); border-radius: 0.8rem; background: #3a0d18; }
-.stage.is-tall .board { display: block; }
-.board .pay-row svg { width: 1.5rem; height: 1.5rem; }
-
-.cabinet {
-  position: relative;
-  display: flex;
-  gap: calc(var(--cell) * 0.07);
-  padding: calc(var(--cell) * 0.12);
-  border-radius: calc(var(--cell) * 0.2);
-  background: var(--marigold);
-  box-shadow: inset 0 -0.35rem 0 var(--marigold-deep), 0 0.5rem 1.4rem rgba(0, 0, 0, 0.45);
+.board {
+  display: none;
+  width: 100%;
+  max-width: 26rem;
+  padding: 0.5rem 0.8rem;
+  border: 0.16rem solid transparent;
+  border-radius: 0.9rem;
+  background: linear-gradient(#2b0a13, #14050a) padding-box, var(--gold) border-box;
+  box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.6);
 }
-.reel { position: relative; width: var(--cell); height: calc(var(--cell) * 2.5); overflow: hidden; border-radius: calc(var(--cell) * 0.08); background: var(--cream); }
+.stage.is-tall .board { display: block; }
+
+/* ---------- Cabinet ---------- */
+.cabinet { position: relative; flex: none; width: calc(var(--cell) * 3.48); height: calc(var(--cell) * 2.88); filter: drop-shadow(0 0.5rem 0.9rem rgba(0, 0, 0, 0.7)); }
+.frame, .lights { position: absolute; inset: 0; background: url('./art/frame.webp') center / 100% 100%; pointer-events: none; }
+.lights { animation: bulbs 1.8s steps(1) infinite; }
+.lights.is-a { background-image: url('./art/lights-0.webp'); }
+.lights.is-b { background-image: url('./art/lights-1.webp'); animation-delay: -0.9s; }
+.is-win .lights { animation-duration: 0.8s; }
+.is-win .lights.is-b { animation-delay: -0.4s; }
+@keyframes bulbs { 0% { opacity: 1; } 50% { opacity: 0; } }
+
+.reel {
+  position: absolute;
+  top: calc(var(--cell) * 0.17);
+  left: calc(var(--cell) * 0.17);
+  width: calc(var(--cell) * 1.04);
+  height: calc(var(--cell) * 2.54);
+  overflow: hidden;
+  background: linear-gradient(90deg, #cdbb93, #fffaf0 22%, #fffdf8 50%, #fffaf0 78%, #cdbb93);
+}
+.reel:nth-child(2) { left: calc(var(--cell) * 1.22); }
+.reel:nth-child(3) { left: calc(var(--cell) * 2.27); }
 /* Three quarters of the neighbouring symbols shows above and below the line */
-.strip { position: absolute; top: calc(var(--cell) * -0.25); left: 0; width: 100%; will-change: transform; }
-.cell { display: flex; align-items: center; justify-content: center; width: var(--cell); height: var(--cell); }
-.cell svg { width: 80%; height: 80%; }
-.reel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(42, 10, 22, 0.55), transparent 28%, transparent 72%, rgba(42, 10, 22, 0.55)); pointer-events: none; }
-.line-mark { position: absolute; top: 50%; width: 0; height: 0; margin-top: calc(var(--cell) * -0.11); border: calc(var(--cell) * 0.11) solid transparent; z-index: 2; }
-.line-mark.is-left { left: 0; border-left-color: var(--red); }
-.line-mark.is-right { right: 0; border-right-color: var(--red); }
-.cell.is-hit { background: #ffe08a; }
-.cell.is-hit svg { animation: hit 620ms ease-in-out 3; }
-@keyframes hit { 50% { transform: scale(1.16); } }
+.strip { position: absolute; top: calc(var(--cell) * -0.23); left: calc(var(--cell) * 0.02); width: var(--cell); will-change: transform; }
+.cell { position: relative; width: var(--cell); height: var(--cell); padding: calc(var(--cell) * 0.07); }
+/* The curve of the drum, and a soft shine across the glass */
+.reel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.2) 44%, rgba(255, 255, 255, 0.05) 52%, transparent 53%),
+    linear-gradient(rgba(34, 10, 4, 0.82), rgba(92, 48, 16, 0.26) 22%, transparent 35%, transparent 65%, rgba(92, 48, 16, 0.26) 78%, rgba(34, 10, 4, 0.82));
+  pointer-events: none;
+}
+
+/* The middle row: two pointers, and a bar of light when it pays */
+.win-line::before, .win-line::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  margin-top: calc(var(--cell) * -0.13);
+  border: calc(var(--cell) * 0.13) solid transparent;
+  filter: drop-shadow(0 0 0.15rem #6b0010);
+}
+.win-line::before { left: calc(var(--cell) * 0.15); border-left-color: #ff2a3c; }
+.win-line::after { right: calc(var(--cell) * 0.15); border-right-color: #ff2a3c; }
+
+.cell.is-hit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(closest-side, #fff6b8, #ffc93c 55%, rgba(255, 160, 20, 0.15));
+  animation: glow 800ms ease-in-out infinite alternate;
+}
+.cell.is-hit .sym { position: relative; animation: hit 800ms ease-in-out infinite alternate; }
+@keyframes glow { from { opacity: 0.45; } to { opacity: 1; } }
+@keyframes hit { from { transform: scale(0.96); } to { transform: scale(1.12); } }

@@ -1,36 +1,89 @@
-/* BLACKJACK — green felt */
-.game-blackjack { background: radial-gradient(ellipse at 50% 35%, #1a7a52 0%, #0c4a33 60%, #07301f 100%) fixed; }
-.game-blackjack .head-btn { background: #0a3d2a; }
-.game-blackjack .head-btn svg { fill: #0a3d2a; }
-.game-blackjack .btn:not(.btn-main) { background: #0a3d2a; }
+/* BLACKJACK — a felt table with gold lettering under the lounge lights */
+.game-blackjack { --trim: #0f5c3a; --trim-deep: #05291a; --well: linear-gradient(#04140c, #0a2a1b); }
 
+/* ---------- Table ---------- */
 .stage {
-  --card-w: min(calc((var(--stage-h) - 5.4rem) / 2.95), calc(var(--stage-w) * 0.24), 104px);
+  --room: 7.4rem; /* names, totals and edges */
+  --card-w: min(calc((var(--stage-h) - var(--room)) / 2.9), calc(var(--stage-w) * 0.25), 130px);
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  padding: 0.55rem 0.75rem 0.75rem;
 }
+.stage.has-words { --room: 10.6rem; }
+/* Wooden rail with a gold edge, then the cloth */
+.stage::before, .stage::after { content: ''; position: absolute; inset: 0; border-radius: 1.2rem 1.2rem 3.4rem 3.4rem; pointer-events: none; }
+.stage::before {
+  border: 0.45rem solid transparent;
+  background:
+    linear-gradient(#11764a, #11764a) padding-box,
+    linear-gradient(#6b3a1b, #3a1b0a 45%, #5a2e13) border-box;
+  box-shadow: 0 0.5rem 1.4rem rgba(0, 0, 0, 0.7), inset 0 0 0 0.1rem #d8a136;
+}
+.stage::after {
+  inset: 0.45rem;
+  border-radius: 0.8rem 0.8rem 3rem 3rem;
+  background: radial-gradient(ellipse at 50% 35%, rgba(150, 255, 200, 0.2), rgba(0, 24, 12, 0.02) 50%, rgba(0, 18, 9, 0.62)), url('../../shared/art/felt-green.webp') center / 128px;
+  box-shadow: inset 0 0.3rem 1rem rgba(0, 0, 0, 0.6), inset 0 0 0 0.1rem #d8a136;
+}
+.stage > .seat, .words, .hands { position: relative; z-index: 1; }
+
+/* Gold lettering across the cloth, like on a real table */
+.words { display: none; flex: none; width: min(100%, 27rem); height: 3.4rem; margin: 0 auto; overflow: visible; }
+.has-words .words { display: block; }
+.words text { fill: #f2c14e; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-variant-numeric: lining-nums; text-anchor: middle; }
+.words .small { fill: rgba(255, 244, 217, 0.85); }
+
+/* ---------- Seats ---------- */
 .seat { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-width: 0; }
-.seat-top { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 1.9rem; font-size: 1.02rem; font-weight: 800; }
-.sum { min-width: 2.3rem; padding: 0.05rem 0.5rem; border-radius: 0.6rem; background: var(--cream); color: var(--ink); font-size: 1.25rem; font-weight: 900; line-height: 1.35; text-align: center; }
+.seat-top { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.2rem; font-size: 1.05rem; font-weight: 800; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+.sum { min-width: 2.5rem; padding: 0.05rem 0.5rem; border: 0.1rem solid #e0ab3f; border-radius: 1rem; background: linear-gradient(#1d1216, #050203); color: #ffe08a; font-size: 1.3rem; font-weight: 900; line-height: 1.3; text-align: center; }
 .sum:empty { display: none; }
-.cards { display: flex; justify-content: center; min-height: calc(var(--card-w) * 1.4); }
+.cards { display: flex; align-items: center; justify-content: center; min-height: calc(var(--card-w) * 1.4); }
 .cards .card + .card { margin-left: calc(var(--card-w) * -0.46); }
-.cards .card.is-new { animation: deal 260ms ease-out; }
-@keyframes deal { from { opacity: 0; transform: translate(60%, -70%) rotate(12deg); } }
-.cards.is-empty::before { content: ''; width: var(--card-w); height: calc(var(--card-w) * 1.4); border: 2px dashed rgba(255, 255, 255, 0.28); border-radius: calc(var(--card-w) * 0.1); }
+.cards .card.is-new { animation: deal 300ms cubic-bezier(0.2, 0.7, 0.3, 1); }
+.cards .card.is-turned { animation: turn 320ms ease-out; }
+@keyframes deal { from { opacity: 0; transform: translate(calc(var(--stage-w) * 0.3), -55%) rotate(28deg); } 30% { opacity: 1; } }
+@keyframes turn { from { transform: perspective(500px) rotateY(88deg) scale(1.08); } }
+.cards.is-empty::before { content: ''; width: var(--card-w); height: calc(var(--card-w) * 1.4); border: 0.12rem solid rgba(242, 193, 78, 0.55); border-radius: calc(var(--card-w) * 0.08); }
+
+/* The betting circle: big before the deal, small beside your total after it */
+.seat-bet { --s: 2.1rem; display: inline-flex; align-items: center; gap: 0.35rem; font-variant-numeric: tabular-nums; }
+.seat-bet .stack .chip { transform: translateY(calc(var(--i) * -7%)); }
+.hands .cards.is-empty { --s: min(4.2rem, calc(var(--card-w) * 0.9)); position: relative; }
+.hands .cards.is-empty::before { width: calc(var(--card-w) * 1.36); height: calc(var(--card-w) * 1.36); border: 0.16rem solid #f2c14e; border-radius: 50%; background: rgba(0, 0, 0, 0.16); box-shadow: inset 0 0 0 0.3rem rgba(0, 0, 0, 0.12), 0 0 0 0.25rem rgba(242, 193, 78, 0.16); }
+.hands .cards.is-empty .stack { position: absolute; top: 50%; left: 50%; margin: calc(var(--s) * -0.5) 0 0 calc(var(--s) * -0.5); }
 
 .hands { display: flex; justify-content: space-around; gap: 0.4rem; }
-.hands .seat { flex: 1; padding: 0.25rem 0.1rem; border-radius: 0.9rem; }
-.stage.is-split { --card-w: min(calc((var(--stage-h) - 6.6rem) / 2.95), calc(var(--stage-w) * 0.175), 84px); }
+.hands .seat { flex: 1; padding: 0.15rem 0.1rem; }
+.stage.is-split .hands .seat { padding: 0.35rem 0.1rem; border-radius: 0.9rem 0.9rem 2.2rem 2.2rem; }
+.stage.is-split { --room: 9rem; --card-w: min(calc((var(--stage-h) - var(--room)) / 2.9), calc(var(--stage-w) * 0.175), 96px); }
+.stage.is-split.has-words { --room: 12.8rem; }
 .stage.is-split .cards .card + .card { margin-left: calc(var(--card-w) * -0.63); }
-.stage.is-split .hands .seat { background: rgba(0, 0, 0, 0.2); }
-.stage.is-split .hands .seat.is-active { background: rgba(0, 0, 0, 0.35); box-shadow: inset 0 0 0 0.22rem var(--marigold); }
+.stage.is-split .hands .seat { background: rgba(0, 0, 0, 0.22); }
+.stage.is-split .hands .seat.is-active { background: rgba(0, 0, 0, 0.38); box-shadow: inset 0 0 0 0.2rem #ffd34d, 0 0 1rem rgba(255, 205, 70, 0.5); }
 .stage.is-split .hands .seat-top { flex-wrap: wrap; gap: 0.2rem 0.4rem; }
-.seat-bet { display: inline-flex; align-items: center; gap: 0.3rem; font-variant-numeric: tabular-nums; }
-.tag { padding: 0.05rem 0.55rem; border-radius: 0.6rem; background: var(--ink); color: #fff; font-size: 1rem; }
-.tag.is-win, .tag.is-blackjack { background: var(--marigold); color: var(--ink); }
+.tag { padding: 0.05rem 0.6rem; border: 0.1rem solid rgba(255, 255, 255, 0.35); border-radius: 1rem; background: #14060a; color: #fff; font-size: 1rem; text-shadow: none; }
+.tag.is-win, .tag.is-blackjack { border-color: #fff0b0; background: linear-gradient(#ffe98f, #f5a91a); color: #3d1203; }
+.seat:has(.is-win, .is-blackjack) .card { box-shadow: 0 0 0 0.14rem #ffdc6b, 0 0 1.1rem rgba(255, 205, 70, 0.85); }
+
+/* A low table (small phone, big text, or sideways): names and totals beside the cards */
+.stage.is-low { --room: 2.6rem; }
+.is-low .seat { position: relative; }
+.is-low:not(.is-split) .seat, .is-low .dealer { flex-direction: row; padding: 0; }
+.is-low:not(.is-split) .seat-top, .is-low .dealer .seat-top { flex: none; flex-wrap: wrap; gap: 0.2rem 0.35rem; width: 6.4rem; font-size: 0.95rem; }
+.is-low:not(.is-split) .seat .seat-top { order: -1; }
+.is-low .cards { flex: 1; }
+.is-low:not(.is-split) .cards, .is-low .dealer .cards { margin-right: 1rem; }
+.is-low:not(.is-split) .cards .card + .card { margin-left: calc(var(--card-w) * -0.58); }
+.is-low .sum { min-width: 2.2rem; padding: 0 0.4rem; font-size: 1.15rem; }
+.is-low .seat-bet { --s: 1.6rem; }
+.is-low .tag { font-size: 0.9rem; }
+.stage.is-split.is-low { --room: 6.8rem; }
+.is-split.is-low .hands .seat { padding: 0.15rem 0; }
+.is-split.is-low .hands .seat-top { min-height: 1.6rem; gap: 0.1rem 0.3rem; font-size: 0.92rem; }
 
 .moves { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-.moves .btn { min-height: max(56px, 3.4rem); font-size: 1.25rem; }
+.moves .btn { min-height: max(56px, 3.4rem); border-radius: 1.7rem; font-size: 1.25rem; font-weight: 900; }
 .btn-clear { min-width: 6rem; }

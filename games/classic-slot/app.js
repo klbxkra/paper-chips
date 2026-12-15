@@ -1,17 +1,20 @@
 /** PERYA 7s — screen */
 import { audio } from '../../shared/audio.js';
 import { createBetStepper } from '../../shared/bets.js';
+import { createBigWin, throwCoins } from '../../shared/fx.js';
 import { chips, getLang, t } from '../../shared/i18n.js';
 import { motion, startGame } from '../../shared/shell.js';
 import { wallet } from '../../shared/wallet.js';
 import { PAYS, REEL, TWO_KALAMANSI, randomStops, spin, symbolAt } from './engine.js';
 import { STRINGS } from './strings.js';
-import { SYMBOL_NAMES, symbolSvg } from './symbols.js';
+import { SYMBOL_NAMES, loadSymbols, symbolHtml } from './symbols.js';
 
 const ID = 'classic-slot';
 const BIG = 15; // pays this many times the bet or more: the bigger celebration
 const TURNS = [1, 2, 2]; // full turns of each reel per spin, on top of the distance to the stop
 const TIMES = [900, 1400, 1900];
+const SETTLE = 170; // the last part of each stop: the reel rocks back into place
+const PAST = 0.16; // how far it runs past the stop first, in symbols
 
 const game = startGame({
   id: ID,
@@ -38,7 +41,7 @@ const nameOf = (stop) => SYMBOL_NAMES[getLang()][symbolAt(stop)];
 function payTable() {
   const row = (name, count, pays) => `
     <div class="pay-row ${count === 2 ? 'is-wide' : ''}" data-pay="${name}-${count}">
-      <span>${count === 2 ? `<small>${t('slot.two')}</small>` : ''}${symbolSvg(name).repeat(count)}</span><b>${pays}×</b></div>`;
+      <span>${count === 2 ? `<small>${t('slot.two')}</small>` : ''}${symbolHtml(name).repeat(count)}</span><b>${pays}×</b></div>`;
   return Object.entries(PAYS).map(([name, pays]) => row(name, 3, pays)).join('') + row('kalamansi', 2, TWO_KALAMANSI);
 }
 
@@ -46,26 +49,27 @@ function payTable() {
 game.stage.innerHTML = `
   <div class="board"><div class="pay-table">${payTable()}</div></div>
   <div class="cabinet" role="img">
-    <i class="line-mark is-left"></i>
-    <div class="reel"><div class="strip"></div></div>
-    <div class="reel"><div class="strip"></div></div>
-    <div class="reel"><div class="strip"></div></div>
-    <i class="line-mark is-right"></i>
+    ${'<div class="reel"><div class="strip"><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div></div>'.repeat(3)}
+    <i class="win-line"></i>
+    <i class="frame"></i><i class="lights is-a"></i><i class="lights is-b"></i>
   </div>`;
 const cabinet = game.stage.querySelector('.cabinet');
 const strips = [...game.stage.querySelectorAll('.strip')];
+const reels = [...game.stage.querySelectorAll('.reel')];
 const board = game.stage.querySelector('.board');
+const showBigWin = createBigWin(game.stage);
 
 let cell = 80;
 let stops = randomStops(); // only decoration until the first spin
 let spinning = false;
 let hurry = null; // set while the reels turn; calling it stops them now
+let endShow = () => {}; // clears the last win's coins and numbers
 
 function fit() {
   if (spinning) return; // resized mid-spin: refit when the reels stop
   const w = game.stage.clientWidth;
   const h = game.stage.clientHeight;
-  const size = (room) => Math.floor(Math.min(w / 3.5, room / 2.85, 170));
+  const size = (room) => Math.floor(Math.min(w / 3.5, room / 2.92, 170));
   game.stage.classList.add('is-tall');
   const withBoard = size(h - board.offsetHeight - 10);
   const alone = size(h);
@@ -74,33 +78,90 @@ function fit() {
   game.stage.classList.toggle('is-tall', tall);
   cell = Math.max(40, tall ? withBoard : alone);
   cabinet.style.setProperty('--cell', `${cell}px`);
-}
-
-const cellHtml = (stop) => `<div class="cell">${symbolSvg(symbolAt(stop))}</div>`;
-
-function showStops(hits = [false, false, false]) {
-  strips.forEach((strip, i) => {
-    strip.style.transition = 'none';
-    strip.style.transform = 'none';
-    strip.innerHTML = [-1, 0, 1].map((d) => cellHtml(stops[i] + d)).join('');
-    strip.children[1].classList.toggle('is-hit', hits[i]);
-  });
-  cabinet.setAttribute('aria-label', stops.map(nameOf).join(', '));
+  strips.forEach((_, i) => place(i, stops[i]));
 }
 
 /**
- * Roll one reel through its real strip to stop `to`. Symbols travel downwards, so the
- * strip is built with the new stop at the top and the old one at the bottom.
+ * Draw reel `i` at position `pos`, measured in symbols along its real strip. A whole
+ * number is a stop, centred on the line. Four cells are enough to fill the window.
  */
-function rollReel(i, to, ms) {
-  const steps = ((stops[i] - to + REEL.length) % REEL.length) + TURNS[i] * REEL.length;
-  const strip = strips[i];
-  strip.innerHTML = Array.from({ length: steps + 3 }, (_, k) => cellHtml(to + k - 1)).join('');
-  strip.style.transition = 'none';
-  strip.style.transform = `translateY(${-steps * cell}px)`;
-  strip.getBoundingClientRect(); // commit the start position
-  strip.style.transition = `transform ${ms}ms cubic-bezier(0.16, 0.6, 0.3, 1)`;
-  strip.style.transform = 'translateY(0)';
+function place(i, pos) {
+  const first = Math.floor(pos) - 1;
+  [...strips[i].children].forEach((el, k) => {
+    const name = symbolAt(first + k);
+    if (el.dataset.sym !== name) {
+      el.dataset.sym = name;
+      el.innerHTML = symbolHtml(name);
+    }
+  });
+  strips[i].style.transform = `translate3d(0, ${(first + 1 - pos) * cell}px, 0)`;
+}
+
+function showStops(hits = [false, false, false]) {
+  strips.forEach((strip, i) => {
+    place(i, stops[i]);
+    strip.children[1].classList.toggle('is-hit', hits[i]);
+  });
+  cabinet.classList.toggle('is-win', hits.some(Boolean));
+  cabinet.setAttribute('aria-label', stops.map(nameOf).join(', '));
+}
+
+/** Turn all reels to `to`. Symbols travel downwards, so positions count down. */
+function rollReels(to, times) {
+  const from = [...stops];
+  const steps = to.map((stop, i) => ((from[i] - stop + REEL.length) % REEL.length) + TURNS[i] * REEL.length);
+  const stopped = [false, false, false];
+  let id = 0;
+  return new Promise((resolve) => {
+    const finish = (i) => {
+      if (stopped[i]) return;
+      stopped[i] = true;
+      reels[i].classList.remove('is-fast');
+      place(i, to[i]);
+    };
+    const start = performance.now();
+    const frame = (now) => {
+      const t = Math.max(0, now - start);
+      times.forEach((ms, i) => {
+        if (stopped[i]) return;
+        const run = Math.max(1, ms - SETTLE);
+        if (t >= ms) finish(i);
+        else if (t < run) {
+          const p = t / run;
+          place(i, from[i] - (steps[i] + PAST) * (1 - (1 - p) ** 1.8));
+          reels[i].classList.toggle('is-fast', p < 0.8);
+        } else {
+          if (!reels[i].dataset.thud) {
+            reels[i].dataset.thud = '1';
+            audio.play('reelStop');
+          }
+          const back = 1 - (t - run) / SETTLE;
+          place(i, from[i] - steps[i] - PAST * back * back);
+        }
+      });
+      if (stopped.every(Boolean)) resolve();
+      else id = requestAnimationFrame(frame);
+    };
+    hurry = () => {
+      cancelAnimationFrame(id);
+      stopped.forEach((_, i) => finish(i));
+      audio.play('reelStop');
+      resolve();
+    };
+    // A page in the background gets no frames: never leave a spin hanging
+    const late = setTimeout(() => hurry?.(), Math.max(...times) + 600);
+    reels.forEach((el) => delete el.dataset.thud);
+    id = requestAnimationFrame(frame);
+    hurry.late = late;
+  }).finally(() => {
+    clearTimeout(hurry?.late);
+    hurry = null;
+  });
+}
+
+/** Coins for every win; a full-screen count for the big ones. Another spin ends it at once. */
+function celebrate(result, big) {
+  endShow = big ? showBigWin(result.payout) : throwCoins(cabinet, 12 + Math.min(result.multiple, 10), 250);
 }
 
 /* ---------- Controls ---------- */
@@ -127,25 +188,17 @@ async function play() {
   const result = spin(bet);
   wallet.settle(ID, result.payout);
 
+  endShow();
   board.querySelector('.is-hit')?.classList.remove('is-hit');
+  cabinet.classList.remove('is-win');
+  cabinet.classList.add('is-spinning');
+  strips.forEach((strip) => strip.children[1].classList.remove('is-hit'));
   stepper.setDisabled(true);
   game.say(t('slot.good'));
   audio.play('reelStart');
-  const times = TIMES.map(motion);
-  result.stops.forEach((to, i) => rollReel(i, to, times[i]));
-  await new Promise((resolve) => {
-    const timers = times.map((ms, i) => setTimeout(() => {
-      audio.play('reelStop');
-      if (i === 2) resolve();
-    }, ms));
-    hurry = () => {
-      timers.forEach(clearTimeout);
-      audio.play('reelStop');
-      resolve();
-    };
-  });
-  hurry = null;
+  await rollReels(result.stops, TIMES.map(motion));
   spinning = false;
+  cabinet.classList.remove('is-spinning');
 
   stops = result.stops;
   fit();
@@ -155,8 +208,9 @@ async function play() {
     const big = result.multiple >= BIG;
     const count = result.hits.filter(Boolean).length;
     board.querySelector(`[data-pay="${result.symbol}-${count}"]`)?.classList.add('is-hit');
-    game.say(`${big ? `${t('win.big')} ` : ''}${t('slot.pay', { n: chips(result.payout) })}`, big ? 'big' : 'win');
+    game.say(t('slot.pay', { n: chips(result.payout) }), big ? 'big' : 'win');
     audio.play(big ? 'bigWin' : 'win');
+    celebrate(result, big);
   } else {
     game.say(t('slot.none'));
   }
@@ -170,6 +224,7 @@ window.addEventListener('tambayan:wallet', () => {
   if (!spinning) stepper.fit();
 });
 game.stage.addEventListener('stagesize', fit);
+loadSymbols();
 fit();
 stepper.fit();
 showStops();

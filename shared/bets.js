@@ -31,10 +31,33 @@ export function shortChips(n) {
 /** Colour class by first digit and size, so a chip looks the same wherever it appears. */
 export const chipClass = (n) => `chip-${[10, 50, 100, 500, 1000, 5000, 10000].filter((v) => n >= v).pop() || 10}`;
 
-export function chipEl(n) {
+const VALUES = [10000, 5000, 1000, 500, 100, 50, 10];
+const TALLEST = 5;
+
+/** A bet as a small stack of real chips, biggest at the bottom. `label` puts the total on top. */
+export function stackEl(n, { label = true } = {}) {
   const el = document.createElement('span');
-  el.className = `chip ${chipClass(n)}`;
-  el.textContent = shortChips(n);
+  el.className = 'stack';
+  let rest = n;
+  const pile = [];
+  for (const v of VALUES) {
+    while (rest >= v && pile.length < TALLEST) {
+      pile.push(v);
+      rest -= v;
+    }
+  }
+  el.style.setProperty('--n', String(pile.length));
+  pile.forEach((v, i) => {
+    const chip = document.createElement('i');
+    chip.className = `chip chip-${v}`;
+    chip.style.setProperty('--i', String(i));
+    if (i === pile.length - 1) {
+      chip.classList.add('is-new');
+      if (label) chip.textContent = n < 10000 ? chips(n) : shortChips(n);
+      chip.classList.toggle('is-long', chip.textContent.length > 4);
+    }
+    el.append(chip);
+  });
   return el;
 }
 

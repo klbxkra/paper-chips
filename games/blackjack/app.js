@@ -1,7 +1,8 @@
 /** BLACKJACK — screen */
 import { audio } from '../../shared/audio.js';
-import { createChipRail } from '../../shared/bets.js';
+import { createChipRail, stackEl } from '../../shared/bets.js';
 import { cardEl, turnCard } from '../../shared/cards.js';
+import { createBigWin, throwCoins } from '../../shared/fx.js';
 import { chips, t } from '../../shared/i18n.js';
 import { startGame, wait } from '../../shared/shell.js';
 import { storage } from '../../shared/storage.js';
@@ -20,7 +21,25 @@ let busy = false;
 /* ---------- Layout ---------- */
 game.stage.innerHTML = `
   <div class="seat dealer"><div class="seat-top"><span>${t('bj.dealer')}</span><span class="sum"></span></div><div class="cards is-empty"></div></div>
+  <svg class="words" viewBox="0 0 400 56" aria-hidden="true">
+    <defs><path id="arc-a" d="M4 6Q200 44 396 6"/><path id="arc-b" d="M24 32Q200 66 376 32"/></defs>
+    <text font-size="21"><textPath href="#arc-a" startOffset="50%">${t('bj.feltPays')}</textPath></text>
+    <text class="small" font-size="14"><textPath href="#arc-b" startOffset="50%">${t('bj.feltDealer')}</textPath></text>
+  </svg>
   <div class="hands"></div>`;
+const showBigWin = createBigWin(game.stage);
+let endShow = () => {}; // clears the last win's coins
+
+// The lettering only shows when the cards stay a good size; on a low table the names
+// and totals move beside the cards so the cards can be bigger
+game.stage.addEventListener('stagesize', fitWords);
+function fitWords() {
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const h = game.stage.clientHeight;
+  game.stage.classList.toggle('has-words', (h - 10.6 * rem) / 2.9 >= 68);
+  game.stage.classList.toggle('is-low', (h - 7.4 * rem) / 2.9 < 66);
+}
+fitWords();
 const dealerSeat = game.stage.querySelector('.dealer');
 const handsEl = game.stage.querySelector('.hands');
 
@@ -57,7 +76,8 @@ game.controls.append(betting, moves);
 /** Bring a row of card elements in line with `cards` (null = face down). True if something changed. */
 function syncCards(row, cards) {
   let changed = false;
-  while (row.children.length > cards.length) row.lastElementChild.remove();
+  if (cards.length) row.querySelector('.stack')?.remove(); // the bet moves beside the total
+  for (const el of [...row.querySelectorAll('.card')].slice(cards.length)) el.remove();
   cards.forEach((id, i) => {
     const el = row.children[i];
     const key = id === null ? 'back' : String(id);
@@ -68,6 +88,7 @@ function syncCards(row, cards) {
       changed = true;
     } else if (el.dataset.card !== key) {
       turnCard(el, id);
+      el.classList.add('is-turned');
       changed = true;
     }
   });
@@ -92,13 +113,24 @@ function draw({ dealer, hands, active = -1 }) {
     seat.classList.toggle('is-active', i === active);
     seat.querySelector('.who').hidden = hands.length > 1;
     seat.querySelector('.sum').textContent = h.cards.length ? total(h.cards).sum : '';
-    seat.querySelector('.seat-bet').innerHTML = h.bet ? `<i class="coin" aria-hidden="true"></i>${chips(h.bet)}` : '';
+    drawBet(seat, h);
     const tag = seat.querySelector('.tag');
     tag.hidden = !h.tag;
     tag.className = `tag ${h.tag ? `is-${h.tag}` : ''}`;
     tag.textContent = h.tag ? t(`bj.r.${h.tag}`) : '';
   });
   if (changed) audio.play('cardDeal');
+}
+
+/** Chips in the betting circle before the deal, beside the total once there are cards. */
+function drawBet(seat, { bet: n, cards }) {
+  const spot = cards.length ? 'side' : 'circle';
+  if (seat.dataset.bet === `${spot} ${n}`) return;
+  seat.dataset.bet = `${spot} ${n}`;
+  seat.querySelectorAll('.stack').forEach((el) => el.remove());
+  const label = seat.querySelector('.seat-bet');
+  label.textContent = n ? chips(n) : '';
+  if (n) (cards.length ? label : seat.querySelector('.cards')).prepend(stackEl(n, { label: !cards.length }));
 }
 
 const upCard = () => [hand.dealer[0], null];
@@ -123,6 +155,7 @@ function showControls() {
 
 /** The empty table with the next bet on it. */
 function showBet() {
+  endShow();
   hand = null;
   draw({ dealer: [], hands: [{ cards: [], bet }] });
   game.say(bet ? `${t('bet')}: ${chips(bet)}` : t('bj.ready'));
@@ -171,6 +204,7 @@ async function startHand() {
     return;
   }
   busy = true;
+  endShow();
   if (!(await game.allow(bet))) {
     busy = false;
     showControls();
@@ -251,6 +285,7 @@ async function finish() {
     const bj = outcome[0].result === 'blackjack';
     game.say(t(bj ? 'bj.m.blackjack' : 'bj.m.win', { n }), bj ? 'big' : 'win');
     audio.play(bj ? 'bigWin' : 'win');
+    endShow = bj ? showBigWin(payout) : throwCoins(handsEl, 16);
   } else if (payout === stake) game.say(t('bj.m.push', { n }));
   else if (payout > 0) game.say(t('bj.m.part', { n, m: chips(stake) }));
   else if (outcome.every((r) => r.result === 'bust')) game.say(t('bj.m.bust'));

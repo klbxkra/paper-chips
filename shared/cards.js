@@ -6,8 +6,13 @@
  */
 import { shuffle } from './rng.js';
 
-// U+FE0E keeps phones from drawing suits as emoji
-export const SUITS = ['♠\uFE0E', '♥\uFE0E', '♦\uFE0E', '♣\uFE0E'];
+const SUIT_PATHS = [
+  'M50 4C38 24 8 38 8 62c0 24 28 28 38 12-1 10-4 17-12 22h32c-8-5-11-12-12-22 10 16 38 12 38-12C92 38 62 24 50 4Z',
+  'M50 94C30 72 6 56 6 32 6 8 40 2 50 26 60 2 94 8 94 32c0 24-24 40-44 62Z',
+  'M50 3C60 22 72 37 88 50 72 63 60 78 50 97 40 78 28 63 12 50 28 37 40 22 50 3Z',
+  'M50 4a21 21 0 0 1 17 34 21 21 0 1 1-12 34c1 11 4 18 12 24H33c8-6 11-13 12-24a21 21 0 1 1-12-34A21 21 0 0 1 50 4Z',
+];
+const pip = (suit) => `<svg class="pip" viewBox="0 0 100 100" aria-hidden="true"><path d="${SUIT_PATHS[suit]}"/></svg>`;
 export const RANKS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 const SUIT_NAMES = ['spades', 'hearts', 'diamonds', 'clubs'];
 const RANK_NAMES = { 1: 'ace', 11: 'jack', 12: 'queen', 13: 'king' };
@@ -42,5 +47,7 @@ export function turnCard(el, id) {
   }
   el.className = `card suit-${suitOf(id)}`;
   el.setAttribute('aria-label', cardName(id));
-  el.innerHTML = `<span class="card-corner"><b>${RANKS[rankOf(id)]}</b><i>${SUITS[suitOf(id)]}</i></span><span class="card-pip">${SUITS[suitOf(id)]}</span>`;
+  const suit = suitOf(id);
+  const court = { 11: 'jack', 12: 'queen', 13: 'king' }[rankOf(id)];
+  el.innerHTML = `<span class="card-corner"><b>${RANKS[rankOf(id)]}</b>${pip(suit)}</span>${court ? `<i class="card-court court-${court}-${suit}"></i>` : pip(suit)}`;
 }

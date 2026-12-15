@@ -1,66 +1,114 @@
-/* COLOR GAME — six painted boards and three big dice */
-.stage { display: flex; flex-direction: column; gap: calc(var(--stage-h) * 0.04); }
+/* COLOR GAME — a lit betting table in a sapphire lounge. Pictures are in ./art. */
+.game-color-game { --trim: #1d3f96; --trim-deep: #0c1c4e; --well: linear-gradient(#070d22, #101b40); }
+.game-color-game::before {
+  background:
+    linear-gradient(rgba(4, 8, 24, 0.5), rgba(4, 8, 24, 0.15) 26%, rgba(4, 8, 24, 0.5) 62%, rgba(4, 8, 24, 0.9)),
+    url('./art/lounge-tall.webp') center / cover;
+}
+@media (min-aspect-ratio: 1 / 1) {
+  .game-color-game::before {
+    background:
+      linear-gradient(rgba(4, 8, 24, 0.45), rgba(4, 8, 24, 0.35) 40%, rgba(4, 8, 24, 0.85)),
+      url('./art/lounge-wide.webp') center / cover;
+  }
+}
 
-.dice {
-  --die: min(calc(var(--stage-h) * 0.27), calc(var(--stage-w) * 0.24));
+.stage { display: flex; flex-direction: column; gap: calc(var(--stage-h) * 0.025); }
+
+/* ---------- Dice tray ---------- */
+.tray {
+  --die: min(calc(var(--stage-h) * 0.5), calc(var(--stage-w) * 0.45), 300px);
+  position: relative;
   display: flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--die) * 0.28);
-  height: calc(var(--die) * 1.15);
+  height: calc(var(--stage-h) * 0.36);
+  border: 0.24rem solid transparent;
+  border-radius: 1.3rem;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(150, 190, 255, 0.3), rgba(0, 4, 26, 0.05) 45%, rgba(0, 4, 26, 0.72)) padding-box,
+    url('../../shared/art/felt-blue.webp') center / 128px padding-box,
+    var(--gold) border-box;
+  box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.65);
 }
-.die { width: var(--die); height: var(--die); perspective: 600px; }
-.cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
-.face {
+/* The shade of the raised rim */
+.tray::before { content: ''; position: absolute; inset: 0; border-radius: 1.05rem; box-shadow: inset 0 0.5rem 1.1rem rgba(0, 0, 0, 0.7), inset 0 0 0 0.1rem rgba(0, 0, 0, 0.5); }
+.dice { position: relative; display: flex; align-items: center; justify-content: center; }
+.die { position: relative; flex: none; width: var(--die); height: var(--die); margin: 0 calc(var(--die) * -0.13); }
+.die-pic, .die-shadow { position: absolute; inset: 0; }
+.die-pic { background-repeat: no-repeat; will-change: transform; }
+.dice-rest { background-image: url('./art/dice-rest.webp'); background-size: 600% 100%; }
+.dice-loop { background-image: url('./art/dice-loop.webp'); background-size: 1200% 100%; }
+.dice-last { background-image: url('./art/dice-last.webp'); background-size: 700% 600%; }
+.die-shadow { top: 52%; right: 13%; bottom: 8%; left: 13%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 10, 0.75), transparent); }
+.die.is-hit::before {
+  content: '';
   position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: calc(var(--die) * 0.05) solid #fffdf6;
-  border-radius: calc(var(--die) * 0.14);
-  background: var(--c);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
+  inset: 2%;
+  background: radial-gradient(closest-side, #fff3a8 52%, rgba(255, 200, 50, 0.75) 70%, transparent);
+  animation: glow 800ms ease-in-out infinite alternate;
 }
-.face svg { width: 54%; height: 54%; }
-.face:nth-child(1) { transform: translateZ(calc(var(--die) / 2)); }
-.face:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--die) / 2)); }
-.face:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--die) / 2)); }
-.face:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--die) / 2)); }
-.face:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--die) / 2)); }
-.face:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--die) / 2)); }
-.die.is-hit { border-radius: calc(var(--die) * 0.16); box-shadow: 0 0 0 0.3rem var(--marigold); }
+@keyframes glow { from { opacity: 0.55; } to { opacity: 1; } }
 
-.c-red { --c: #d8232a; --on: #fff; }
-.c-blue { --c: #1f5fd0; --on: #fff; }
-.c-yellow { --c: #ffd21f; --on: #1c1a2b; }
-.c-green { --c: #1f8f45; --on: #fff; }
-.c-white { --c: #f7f5ee; --on: #1c1a2b; }
-.c-pink { --c: #f58ab8; --on: #1c1a2b; }
+/* ---------- Betting table ---------- */
+.c-red { --c: #d31d28; --c2: #7f0b14; --on: #fff; }
+.c-blue { --c: #1f66e0; --c2: #0c3187; --on: #fff; }
+.c-yellow { --c: #ffd41f; --c2: #d79600; --on: #1c1a2b; }
+.c-green { --c: #1d9a48; --c2: #0a5224; --on: #fff; }
+.c-white { --c: #fffdf6; --c2: #cfc8b4; --on: #1c1a2b; }
+.c-pink { --c: #ff94c2; --c2: #cf4f88; --on: #1c1a2b; }
 
-.mat { display: grid; flex: 1; grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 0.45rem; min-height: 0; }
+.mat {
+  display: grid;
+  flex: 1;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  min-height: 0;
+  padding: 0.4rem;
+  border: 0.16rem solid transparent;
+  border-radius: 1.1rem;
+  background: linear-gradient(#0a1233, #050918) padding-box, var(--gold) border-box;
+  box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.6);
+}
 .spot {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   min-height: 0;
-  padding: 0.35rem 0.3rem 0.5rem;
+  padding: 0.35rem 0.2rem 0.3rem;
   overflow: hidden;
-  border: 0;
-  border-radius: 0.8rem;
-  background: var(--c);
-  box-shadow: inset 0 -0.28rem 0 rgba(0, 0, 0, 0.22);
+  border: 0.12rem solid #e0ab3f;
+  border-radius: 0.75rem;
+  background: radial-gradient(ellipse at 50% 15%, var(--c) 30%, var(--c2) 125%);
+  box-shadow: inset 0 0.12rem 0.1rem rgba(255, 255, 255, 0.45), inset 0 -0.5rem 0.9rem rgba(0, 0, 0, 0.22);
   color: var(--on);
 }
+.spot:active { filter: brightness(1.12); }
 .spot-name { display: flex; align-items: center; gap: 0.3rem; font-size: 1.1rem; font-weight: 900; line-height: 1.1; }
-.spot-name svg { width: 1.1rem; height: 1.1rem; }
-.spot-bet { display: flex; flex: 1; align-items: center; justify-content: center; min-height: 0; }
-.spot .chip { --s: min(2.9rem, calc(var(--stage-h) * 0.145)); width: var(--s); height: var(--s); border-width: calc(var(--s) * 0.085); font-size: calc(var(--s) * 0.33); }
-.spot.is-hit { box-shadow: inset 0 0 0 0.32rem var(--ink), 0 0 0 0.2rem var(--marigold); }
-.mat.is-done .spot:not(.is-out) { opacity: 0.5; }
-.spot-times { position: absolute; right: 0.4rem; bottom: 0.45rem; padding: 0 0.35rem; border-radius: 0.5rem; background: var(--ink); color: var(--marigold); font-size: 1.05rem; font-weight: 900; }
+.spot-name svg { width: 1.2rem; height: 1.2rem; }
+/* The ring where the chips go */
+.spot-bet { --s: min(calc(var(--stage-w) * 0.15), calc(var(--stage-h) * 0.135), 6rem); position: relative; display: flex; flex: 1; align-items: center; justify-content: center; min-height: 0; width: 100%; }
+.spot-bet::before { content: ''; position: absolute; width: calc(var(--s) * 1.22); height: calc(var(--s) * 1.22); border: 0.12rem solid currentColor; border-radius: 50%; opacity: 0.35; }
+.mat.is-done .spot:not(.is-out) { filter: brightness(0.42) saturate(0.75); }
+.spot.is-out { border-color: #ffe9a0; }
+.spot.is-hit { box-shadow: 0 0 0 0.2rem #ffdc6b, 0 0 1.4rem 0.3rem rgba(255, 205, 70, 0.9); z-index: 1; }
+.spot-times { position: absolute; right: 0.3rem; bottom: 0.3rem; padding: 0 0.4rem; border: 0.1rem solid #e0ab3f; border-radius: 0.5rem; background: #14060a; color: #ffd34d; font-size: 1.1rem; font-weight: 900; }
+
+/* A low table (small phone, big text, or sideways) */
+.is-low .tray { --die: min(calc(var(--stage-h) * 0.4), calc(var(--stage-w) * 0.4)); height: calc(var(--stage-h) * 0.28); }
+.is-low .mat { gap: 0.2rem; padding: 0.2rem; }
+.is-low .spot { padding: 0.15rem 0.1rem 0.1rem; }
+.is-low .spot-name { font-size: 0.92rem; }
+.is-low .spot-name svg { width: 0.95rem; height: 0.95rem; }
+.is-low .spot-bet { --s: calc(var(--stage-h) * 0.145); }
+.is-low .spot-bet::before { width: calc(var(--s) * 1.1); height: calc(var(--s) * 1.1); border-width: 0.08rem; }
+.is-low .dice { top: -4%; }
+.is-low .spot.is-out .spot-bet { padding-right: 1.9rem; }
+.is-low .spot.is-out .spot-bet::before { display: none; }
+.is-low .stack { --n: 1 !important; }
+.is-low .stack .chip { transform: translateY(calc(var(--i) * -3%)); }
+.is-low .spot-times { right: 0.1rem; bottom: 0.1rem; font-size: 0.95rem; }
 
 .btn-clear { min-width: 6rem; }
