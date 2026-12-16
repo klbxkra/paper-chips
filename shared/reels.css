@@ -1,0 +1,45 @@
+.stage {
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  border-radius: 1.2rem; padding: .45rem 0; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, var(--light), transparent 70%),
+    repeating-conic-gradient(from 11deg, #ffffff09 0deg 10deg, transparent 10deg 20deg),
+    linear-gradient(var(--trim), var(--trim-deep));
+  border: 2px solid #eaaf44; box-shadow: inset 0 0 24px #110006;
+  container-type: size;
+}
+.marquee {
+  font-family: var(--sign); font-weight: 1000; font-size: min(11cqw, 11cqh); line-height: 1.24;
+  color: #fff4b8; text-shadow: 0 .055em #c77919, 0 .10em #630519, 0 .12em .25em #240014;
+  text-align: center; padding-bottom: .2em; letter-spacing: -.035em;
+}
+.cabinet {
+  padding: min(3.6cqw, 2.9cqh); border-radius: .85rem;
+  background: radial-gradient(circle, #fffbd4 16%, #e69417 27%, transparent 55%) 0 0/5% 7.69%,
+    linear-gradient(#ffa72d, #942e0d, #fbb136);
+  box-shadow: inset 0 0 0 2px #ffdb77, 0 .32rem .8rem #0009;
+}
+.reels {
+  display: flex; overflow: hidden; border-radius: .42rem; border: 2px solid #502014;
+  background: linear-gradient(#d8bdae, #fff4db 14%, #fffdf2 52%, #fff4de 88%, #d3ad87);
+}
+.strip { display: flex; flex-direction: column; }
+.strip + .strip { border-left: 1px solid #87522b99; }
+.tile {
+  position: relative; display: grid; place-items: center; width: var(--width); height: var(--height);
+  background: linear-gradient(90deg, #6312001a, transparent 20% 80%, #63120018);
+}
+.tile img { display: block; width: 96%; height: 96%; position: absolute; object-fit: contain; }
+.tile.match { background: radial-gradient(#fffbc2, #ffcc36); box-shadow: inset 0 0 0 2px #cc5c06; }
+.clearing .match img { transition: transform .18s; transform: scale(0); }
+.rolling .strip { filter: blur(5px); animation: reel-slip .12s linear infinite alternate; }
+@keyframes reel-slip { from { transform: translateY(-12%); } to { transform: translateY(12%); } }
+.legend {
+  margin-top: min(1rem, 4cqh); padding: .3em .6em; text-align: center;
+  border-radius: 2em; border: 1px solid #fed683; font-weight: 800;
+  background: #160612b3; color: #fff0c3; font-size: min(4.9cqw, 6cqh);
+}
+.paytable > div {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: center;
+  text-align: center; font-weight: 800; padding: .18rem; border-bottom: 1px solid #94705266;
+}
+.paytable img { width: 2rem; justify-self: center; }

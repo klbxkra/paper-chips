@@ -1,0 +1,7 @@
+@import '../../shared/nine.css';
+body { --trim: #12705b; --trim-deep: #06372c; }
+.ribbon {
+  text-align: center; background: #05261dbb; border-block: 1px solid var(--gold-line);
+  color: #ffdb87; padding: .32rem; font-weight: 800; font-size: min(4.5vw, 1rem);
+}
+.controls-row .btn { flex: 1; padding: 0 .3rem; font-size: min(5.5vw, 1.3rem); }

@@ -1,8 +1,7 @@
 /**
  * The long-run return of every game, worked out from the real rules:
  *   node tools/check-odds.mjs [blackjack hands, default 5000000]
- * Slots and Color Game are exact (every outcome is counted). Blackjack is played out with
- * the standard basic strategy, so it has a small random error.
+ * Blackjack and Fruit Falls use seeded simulations. Other games use exact calculations.
  */
 import { pathToFileURL } from 'node:url';
 import { evaluate, REEL } from '../games/classic-slot/engine.js';
@@ -10,6 +9,8 @@ import { COLORS, settle } from '../games/color-game/engine.js';
 import { act, deal, legalActions, payoutOf, stakeOf, total } from '../games/blackjack/engine.js';
 import { rankOf } from '../shared/cards.js';
 import { seededRandom } from '../shared/rng.js';
+import { pokerReturn } from './poker-odds.mjs';
+import { baccaratReturns, bingoReturn, fruitReturn, kenoReturn, luckyReturn, parolReturn, rouletteReturns } from './quick-odds.mjs';
 
 export function slotReturn() {
   const n = REEL.length;
@@ -84,4 +85,13 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log(`Color Game  ${colorReturn().pct.toFixed(2)}%`);
   const bj = blackjackReturn(Number(process.argv[2]) || 5_000_000);
   console.log(`Blackjack   ${bj.pct.toFixed(2)}% ± ${bj.error.toFixed(2)} with basic strategy`);
+  console.log(`Parol Nights  ${parolReturn().toFixed(2)}%`);
+  const fruit = fruitReturn(2_000_000);
+  console.log(`Fruit Falls   ${fruit.pct.toFixed(2)}% ± ${fruit.error.toFixed(2)}`);
+  for (const [side, value] of Object.entries(baccaratReturns())) console.log(`Baccarat ${side}  ${value.toFixed(2)}%`);
+  console.log(`Roulette      ${rouletteReturns()[0].toFixed(2)}%`);
+  console.log(`Video Poker   ${pokerReturn().toFixed(2)}% with best play`);
+  console.log(`Lucky 9       ${luckyReturn().toFixed(2)}% with best play`);
+  console.log(`Bingo         ${bingoReturn().toFixed(2)}% with auto-daub`);
+  console.log('Keno 1–10    ', Array.from({ length: 10 }, (_, i) => kenoReturn(i + 1).toFixed(2) + '%').join(' '));
 }

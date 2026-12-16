@@ -1,0 +1,27 @@
+body { --trim: #433fa4; --trim-deep: #15105b; }
+.stage {
+  display: flex; flex-direction: column; justify-content: space-around; gap: .5rem; padding: .45rem;
+  background: #132b61 url('../../shared/art/felt-blue.webp') center/cover;
+  border: 2px solid var(--gold-line); border-radius: 1rem; box-shadow: inset 0 0 2rem #03031c;
+  container-type: size;
+}
+.prizes {
+  display: grid; flex: 1; min-height: 0; background: #070c35bf;
+  font-weight: 700; font-size: min(5.2cqw, 4.65cqh, 1.3rem);
+  color: #ffffeb; border-radius: .5rem; overflow: hidden;
+}
+.prizes > div { display: flex; padding: 0 .65rem; justify-content: space-between; align-items: center; line-height: 1; }
+.prizes > div:nth-child(odd) { background: #ffffff0e; }
+.prizes b { color: #ffdb63; }
+.prizes > div.current { background: #8b2042; box-shadow: inset 0 0 0 2px #ffe2a4; }
+.poker-cards {
+  display: flex; justify-content: space-around; align-items: center; min-height: 34cqh;
+  --card-w: min(18.6cqw, 22cqh);
+}
+.poker-cards button { padding: 0; border: 0; background: none; }
+.poker-cards span:not(.card-corner) {
+  display: block; margin-top: .35rem; font-weight: 900; font-size: min(4.3cqw, 4cqh);
+  background: #091343; padding: .18rem 0; border-radius: .25rem; color: #fff;
+}
+.poker-cards [aria-pressed=true] span:not(.card-corner) { background: var(--gold); color: #390605; }
+.poker-cards [aria-pressed=true] .card { outline: 3px solid #ffd363; transform: translateY(-.2rem); }

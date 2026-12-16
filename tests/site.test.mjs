@@ -13,10 +13,20 @@ const files = siteFiles();
 const textFiles = files.filter((f) => /\.(html|js|css|svg|webmanifest)$/.test(f));
 const read = (f) => readFileSync(ROOT + f, 'utf8');
 
+// A protocol starts at a word boundary. The CSS property grid-template-rows ends in "ws".
+const outside = /\b(https?|wss?|ftp|mailto|tel|sms|intent|market|itms-apps):\S*|["'(]\/\/[\w.-]+/i;
+
+test('outside address check distinguishes protocols from CSS properties', () => {
+  for (const value of ['https://example.org', 'url(//example.org)', '"ws://host"', 'wss://host', 'mailto:user']) {
+    assert.match(value, outside);
+  }
+  assert.doesNotMatch('grid-template-rows: 1fr;', outside);
+});
+
 test('nothing points to another website', () => {
   for (const f of textFiles) {
     const text = read(f).replaceAll('xmlns="http://www.w3.org/2000/svg"', '');
-    const found = text.match(/(https?|wss?|ftp|mailto|tel|sms|intent|market|itms-apps):\S*|["'(]\/\/[\w.-]+/i);
+    const found = text.match(outside);
     assert.equal(found, null, `${f}: ${found?.[0]}`);
   }
 });

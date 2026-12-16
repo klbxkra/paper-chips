@@ -20,11 +20,12 @@ function render() {
   const rounds = Object.values(w.games).reduce((n, g) => n + g.rounds, 0);
   $('totals').innerHTML = [['stats.chips', w.balance], ['stats.refills', w.refills], ['stats.rounds', rounds]]
     .map(([key, n]) => `<div><dt>${t(key)}</dt><dd>${chips(n)}</dd></div>`).join('');
-  $('by-game').innerHTML = GAMES.map(({ id, returnPct }) => {
+  $('by-game').innerHTML = GAMES.map(({ id, returnPct, basis, bestPlay }) => {
+    const expected = basis ? `stats.${basis}` : bestPlay ? 'stats.best' : 'stats.expected';
     const g = w.games[id];
     const rows = g?.rounds
       ? [['stats.rounds', chips(g.rounds)], ['stats.biggest', chips(g.biggest)],
-        ['stats.back', `${((g.returned / g.wagered) * 100).toFixed(1)}%`], ['stats.expected', `${returnPct}%`]]
+        ['stats.back', `${((g.returned / g.wagered) * 100).toFixed(1)}%`], [expected, `${returnPct}%`]]
         .map(([key, v]) => `<div><dt>${t(key)}</dt><dd>${v}</dd></div>`).join('')
       : `<div><dt>${t('stats.none')}</dt></div>`;
     return `<section class="game-card"><h3>${t(nameKey(id))}</h3><dl>${rows}</dl></section>`;
@@ -66,6 +67,7 @@ $('reset').addEventListener('click', async () => {
     storage.remove(`hand:${id}`);
     storage.remove(`bet:${id}`);
   }
+  storage.remove('bet:baccarat-road');
   wallet.reset();
   showToast(t('stats.resetDone'));
   render();

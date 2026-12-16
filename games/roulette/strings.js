@@ -1,0 +1,26 @@
+export const STRINGS = {
+  en: {
+    'rou.groups': 'Groups',
+    'rou.numbers': 'Numbers',
+    'rou.low': '1–18',
+    'rou.high': '19–36',
+    'rou.odd': 'Odd',
+    'rou.even': 'Even',
+    'rou.red': 'Red',
+    'rou.black': 'Black',
+    'rou.green': 'Green',
+    'help': '<p>Pick one group or number. Tap again to clear, or change tabs to start over. Spin the single-zero wheel.</p><p>Red or black, odd or even, and low or high pay 1 to 1. A dozen pays 2 to 1. One number pays 35 to 1. Zero wins only on a bet on 0.</p>',
+  },
+  tl: {
+    'rou.groups': 'Mga grupo',
+    'rou.numbers': 'Mga numero',
+    'rou.low': '1–18',
+    'rou.high': '19–36',
+    'rou.odd': 'Odd',
+    'rou.even': 'Even',
+    'rou.red': 'Pula',
+    'rou.black': 'Itim',
+    'rou.green': 'Berde',
+    'help': '<p>Pumili ng isang grupo o numero. Pindutin ulit para burahin, o lumipat ng tab para magsimula ulit. Paikutin ang roleta na may isang sero.</p><p>Ang pula o itim, odd o even, at mababa o mataas ay 1 sa 1. Ang dosena ay 2 sa 1. Ang isang numero ay 35 sa 1. Sa sero, ang taya lang sa 0 ang panalo.</p>',
+  },
+};

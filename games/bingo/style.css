@@ -1,0 +1,31 @@
+body { --trim: #a02b55; --trim-deep: #550625; }
+.stage { display: grid; grid-template-rows: 16% 1fr 44px; gap: 4px; }
+.calls, .stage label {
+  display: flex; align-items: center; justify-content: center; gap: .45rem;
+  font-size: min(5vw, 1rem); font-weight: 800;
+}
+.calls b {
+  display: grid; place-items: center;
+  width: min(14vw, var(--stage-h) * .13, 4rem); aspect-ratio: 1;
+  background: radial-gradient(circle at 37% 24%, white, #fcead3 50%, #9b6c50 87%);
+  color: #321633; border-radius: 50%; box-shadow: 0 3px 5px #0009;
+  font-size: min(4.5vw, var(--stage-h) * .043, 1.1rem);
+}
+.calls b:last-child { background: radial-gradient(circle at 37% 24%, white, #ffcf4f 50%, #cb5504 90%); transform: scale(1.15); }
+.calls:not(:has(b)) { text-shadow: 0 2px 5px #000; background: #30041caa; border-radius: .6rem; }
+.ticket {
+  display: grid; grid-template: .8fr repeat(5, 1fr) / repeat(5, 1fr);
+  border: 2px solid #ffd88b; border-radius: .85rem; gap: 4px; padding: 5px;
+  background: linear-gradient(#aa1942, #520d29); text-align: center;
+  font-size: min(6vw, var(--stage-h) * .063, 1.45rem);
+}
+.ticket b { color: #ffdf85; line-height: 1; align-self: center; }
+.ticket button {
+  background: linear-gradient(#fffef6, #eed6bc); color: #391830;
+  border: 0; font-weight: 900; line-height: 1; border-radius: .32rem; padding: 0;
+}
+.ticket .available { background: #ffe188; outline: 2px dashed #7b2200; outline-offset: -4px; }
+.ticket .marked { background: radial-gradient(circle, #d92757 30%, #8a0028 65%, #fff8da 67%); color: white; }
+.ticket .line { background: #13794b; color: white; }
+.stage label { background: #30041ccd; border-radius: .5rem; }
+.stage input { width: 24px; height: 24px; accent-color: #ffbf40; }

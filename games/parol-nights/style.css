@@ -1,0 +1,4 @@
+@import '../../shared/reels.css';
+body { --trim: #493187; --trim-deep: #180c44; --light: #d24992; }
+.stage { --width: min(17.8cqw, 18cqh); --height: min(22cqw, 18cqh); }
+.tile + .tile { border-top: 1px solid #9f77544a; }

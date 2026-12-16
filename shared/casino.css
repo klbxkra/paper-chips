@@ -185,6 +185,11 @@ body::before {
 .wallet-sum strong { font-size: 1.5rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.1; white-space: nowrap; }
 .wallet-note { padding-right: 0.35rem; color: var(--cream-dim); font-size: 0.82rem; font-weight: 700; line-height: 1.15; text-align: right; }
 .wallet-free { min-height: 46px; padding: 0.2rem 0.75rem; font-size: 0.98rem; }
+.has-refill { gap: .35rem; }
+.has-refill .wallet-sum { flex: none; gap: .25rem; }
+.has-refill .coin { width: 1.45rem; height: 1.45rem; }
+.has-refill .wallet-note { text-align: center; padding: 0; font-size: min(3.9vw, .8rem); }
+.has-refill .wallet-free { max-width: 43%; padding: .2rem .45rem; font-size: min(4.3vw, .95rem); }
 .coin { flex: none; width: 1.9rem; height: 1.9rem; background: url('./art/coins.webp') 0 0 / 1200% 100%; }
 
 /* ---------- Game layout: stage, message, controls ---------- */
@@ -294,6 +299,19 @@ html[data-layout='short-landscape'] .chip-rail .chip { width: 48px; height: 48px
 .step-value { flex: 1; display: flex; flex-direction: column; align-items: center; align-self: stretch; justify-content: center; border: 0.1rem solid var(--gold-line); border-radius: 0.7rem; background: var(--well); box-shadow: inset 0 0.15rem 0.5rem rgba(0, 0, 0, 0.8); line-height: 1.1; }
 .step-value span { color: var(--cream-dim); font-size: 0.9rem; font-weight: 700; }
 .step-value strong { color: #ffd873; font-size: 1.5rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+
+/* Keep more of a short portrait screen for the board and number targets. */
+@media (max-height: 730px) and (orientation: portrait) {
+  .single-bet { display: grid; grid-template-columns: 58% 1fr; gap: 6px; }
+  .single-bet .stepper { gap: 4px; }
+  .single-bet .step { width: 56px; min-height: 56px; }
+  .single-bet .step-value { min-width: 0; }
+  .single-bet .step-value span { font-size: .8rem; }
+  .single-bet .step-value strong { font-size: min(1.15rem, 5.4vw); }
+  .single-bet .step-value strong.long-bet { font-size: min(.8rem, 3.7vw); }
+  .single-bet .btn-play { padding: 0 .1rem; min-height: 60px; font-size: min(4.8vw, 1.05rem); letter-spacing: 0; }
+  .game-lucky-9 .single-bet:has(.controls-row > button:first-child:not([hidden])) { display: flex; }
+}
 
 /* ---------- Playing cards (set --card-w on the container) ---------- */
 .card {

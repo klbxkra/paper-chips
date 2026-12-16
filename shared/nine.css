@@ -1,0 +1,24 @@
+.stage {
+  display: flex; flex-direction: column; gap: .4rem; padding: .45rem;
+  border-radius: 1rem; border: 2px solid var(--gold-line);
+  background: #0c4234 url('./art/felt-green.webp') center/cover;
+  box-shadow: inset 0 0 2.2rem #000a;
+}
+.nine-table { flex: 1; min-height: 0; display: grid; grid-template-rows: 1fr 1fr; container-type: size; }
+.nine-seat {
+  --card-w: min(32cqh, 20cqw, 7rem);
+  display: flex; align-items: center; gap: 1.5cqw; padding: 0 2%;
+  text-align: center; font-weight: 850; font-size: min(5.3cqw, 1.2rem);
+}
+.nine-seat + .nine-seat { border-top: 1px dashed #ffc85799; }
+.nine-seat > div:first-child { width: 30%; text-shadow: 0 2px 3px #000; }
+.nine-seat strong {
+  display: block; margin: .15rem auto; width: 1.6em; line-height: 1.4;
+  border-radius: 30%; background: #031323ab; border: 1px solid #fff9;
+  font-size: min(8cqw, 16cqh); color: #fff;
+}
+.nine-seat.leader strong { border-color: #ffedac; background: #9b5402; }
+.banker .card { transform: rotate(3deg); }
+.player .card { transform: rotate(-3deg); }
+.nine-seat .card:last-child:nth-child(4) { animation: slide-card .23s ease-out; }
+@keyframes slide-card { from { transform: translateY(-15%); opacity: 0; } }

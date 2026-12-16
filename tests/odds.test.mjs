@@ -3,6 +3,29 @@ import { test } from 'node:test';
 import { gameInfo } from '../shared/games.js';
 import { randomInt, secureRandom, seededRandom, shuffle } from '../shared/rng.js';
 import { blackjackReturn, colorReturn, slotReturn } from '../tools/check-odds.mjs';
+import { pokerReturn } from '../tools/poker-odds.mjs';
+import { baccaratReturns, bingoReturn, fruitReturn, kenoReturn, luckyReturn, parolReturn, rouletteReturns } from '../tools/quick-odds.mjs';
+
+test('quick-game odds match the help and Stats screens', () => {
+  const check = (id, pct) => assert.equal(Number(pct.toFixed(1)), gameInfo(id).returnPct, id);
+  const bac = baccaratReturns();
+  check('baccarat', bac.banker);
+  assert.equal(bac.player.toFixed(1), '98.8');
+  assert.equal(bac.tie.toFixed(1), '85.6');
+  check('lucky-9', luckyReturn());
+  check('bingo', bingoReturn());
+  for (const pct of rouletteReturns()) check('roulette', pct);
+  for (let i = 1; i <= 10; i++) check('keno', kenoReturn(i));
+  check('parol-nights', parolReturn());
+  const fruit = fruitReturn(500_000);
+  assert.ok(Math.abs(fruit.pct - gameInfo('fruit-falls').returnPct) < fruit.error + 0.1, JSON.stringify(fruit));
+});
+
+test('Jacks or Better optimal play across all 2,598,960 deals', () => {
+  const pct = pokerReturn();
+  assert.equal(Number(pct.toFixed(1)), gameInfo('video-poker').returnPct);
+  assert.equal(pct.toFixed(4), '99.5439');
+});
 
 test('the returns shown to players are the real ones', () => {
   assert.equal(gameInfo('classic-slot').returnPct, Number(slotReturn().pct.toFixed(1)));

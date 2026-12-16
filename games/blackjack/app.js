@@ -249,6 +249,10 @@ async function move(action) {
   if (extra > wallet.balance) return;
   busy = true;
   if (extra) {
+    if (!(await game.allow(extra))) {
+      busy = false;
+      return;
+    }
     wallet.bet(ID, extra);
     audio.play('chip');
   }

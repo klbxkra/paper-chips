@@ -38,16 +38,54 @@
   text-decoration: none;
 }
 .poster:active { transform: translateY(2px); }
+.poster.resume { order: -1; }
+.poster.resume small { color: #ffec9a; font-weight: 900; }
 .poster img { flex: none; width: 6.8rem; height: 6.8rem; }
 .poster span { min-width: 0; }
-.poster b { display: block; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: var(--sign); font-size: 1.65rem; font-weight: 900; line-height: 1.15; }
+.poster > span b { display: block; background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: var(--sign); font-size: min(1.65rem, 7.3vw); font-weight: 900; line-height: 1.15; }
 .poster small { display: block; margin-top: 0.15rem; font-size: 1rem; font-weight: 600; line-height: 1.25; }
 .poster-classic-slot { --poster: #7c1021; --poster-deep: #2c040b; --lit: rgba(255, 120, 80, 0.5); }
 .poster-color-game { --poster: #17398f; --poster-deep: #070f30; --lit: rgba(90, 150, 255, 0.55); }
 .poster-blackjack { --poster: #0e5c3b; --poster-deep: #03210f; --lit: rgba(70, 210, 140, 0.45); }
-@media (min-width: 600px) { .games { grid-template-columns: 1fr 1fr; } }
+.poster-parol-nights, .poster-keno { --poster: #612886; --poster-deep: #1e0838; --lit: #ea71e66e; }
+.poster-fruit-falls, .poster-lucky-9 { --poster: #116452; --poster-deep: #042830; --lit: #65f4a159; }
+.poster-baccarat, .poster-video-poker { --poster: #2d408b; --poster-deep: #100a41; --lit: #89a3ff7a; }
+.poster-roulette, .poster-bingo { --poster: #891335; --poster-deep: #3b081c; --lit: #ff8d6766; }
+.poster-art {
+  position: relative; flex: none; width: 6.8rem; height: 6.8rem;
+  display: grid; place-items: center; filter: drop-shadow(0 .23rem .22rem #1d050ab3);
+}
+.poster-art .card { --card-w: 3.65rem; position: absolute; transform: rotate(-17deg) translateX(-29%); }
+.poster-art .card:nth-child(2) { transform: rotate(15deg) translateX(29%); }
+.poster-video-poker .card { --card-w: 3.2rem; transform: rotate(-20deg) translateX(-40%); }
+.poster-video-poker .card:nth-child(2) { transform: translateY(-8%); }
+.poster-video-poker .card:last-child { transform: rotate(20deg) translateX(40%); }
+.poster-fruit-falls img { position: absolute; width: 69%; height: 69%; left: 0; top: 0; transform: rotate(-16deg); }
+.poster-fruit-falls img:last-child { left: auto; top: auto; bottom: 0; right: 0; transform: rotate(15deg); }
+.mini-wheel {
+  display: grid; place-items: center; width: 91%; aspect-ratio: 1;
+  background: conic-gradient(#199d54 10deg, transparent 10deg), repeating-conic-gradient(#cd1328 0deg 10deg, #170e19 10deg 20deg);
+  border: .3rem solid #f6c574; border-radius: 50%; box-shadow: inset 0 0 .3rem .1rem #351516;
+}
+.mini-wheel::after {
+  content: '✦'; width: 68%; aspect-ratio: 1; display: grid; place-items: center;
+  background: radial-gradient(#8e4316, #491605 65%, #c87a17); border-radius: 50%; border: .13rem solid #efba65;
+  font: 900 2.6rem/1 var(--sign); color: #ffde7c;
+}
+.poster-bingo i, .poster-keno i {
+  position: absolute; width: 57%; aspect-ratio: 1; border-radius: 50%;
+  display: grid; place-items: center; color: #180c29; font: 950 1rem var(--sign);
+  background: radial-gradient(circle at 36% 25%, #fff, transparent 32%),
+    radial-gradient(circle, #fff9dd 39%, transparent 40%), radial-gradient(circle at 35% 32%, #fff8, transparent 42%, #0009 86%), var(--ball);
+  --ball: #ffcf27; transform: translate(-34%, -27%) rotate(-16deg);
+}
+.poster-art i:nth-child(2) { --ball: #226dee; transform: translate(35%, -13%) rotate(15deg); }
+.poster-art i:nth-child(3) { --ball: #ee2548; transform: translate(-10%, 32%) rotate(4deg); }
+.poster-keno i { font-size: 1.25rem; }
+.poster-keno i:last-child { --ball: #51d789; }
+@media (min-width: 640px) { .games { grid-template-columns: repeat(2, minmax(0, 1fr)); } .poster > span b { font-size: 1.35rem; } }
 
-.menu-nav { display: flex; gap: 0.6rem; padding: 0 0.6rem; }
+.menu-nav { display: flex; gap: 0.6rem; padding: .6rem .6rem 0; }
 .menu-nav .btn { flex: 1; min-height: 3.4rem; }
 .lang-pick { width: max-content; margin: 1rem auto 0; background: var(--panel); }
 .lang-pick button { min-width: 7rem; color: var(--cream); }

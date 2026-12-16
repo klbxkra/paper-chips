@@ -24,7 +24,6 @@ import { showToast } from './toast.js';
 import { initUpdates } from './update.js';
 import { MIN_BET, START_CHIPS, wallet } from './wallet.js';
 
-const CONFIRM_ALL_FROM = 1000;
 const MENU_URL = new URL('../index.html', import.meta.url).href;
 
 /** Milliseconds for a pause or animation: short when the player asked for less movement. */
@@ -62,7 +61,6 @@ export function createWalletBar() {
     <span class="wallet-note">${t('wallet.play')}</span>
     <button type="button" class="btn btn-main wallet-free" hidden>${t('wallet.free')}</button>`;
   const sum = el.querySelector('strong');
-  const note = el.querySelector('.wallet-note');
   const free = el.querySelector('.wallet-free');
   let held = null;
 
@@ -70,7 +68,7 @@ export function createWalletBar() {
     sum.textContent = chips(held ?? wallet.balance);
     const offer = held === null && wallet.canRefill();
     free.hidden = !offer;
-    note.hidden = offer;
+    el.classList.toggle('has-refill', offer);
   };
   free.addEventListener('click', takeFreeChips);
   window.addEventListener('tambayan:wallet', render);
@@ -92,7 +90,7 @@ export function createWalletBar() {
 function helpBody(info) {
   return `${t('game.help')}
     <h3>${t('help.odds')}</h3>
-    <p>${t(info.bestPlay ? 'help.returnBest' : 'help.return', { n: `<b>${info.returnPct}</b>` })}</p>
+    <p>${t(info.basis ? `help.${info.basis}` : info.bestPlay ? 'help.returnBest' : 'help.return', { n: `<b>${info.returnPct}</b>` })}</p>
     <p>${t('help.fair')}</p>`;
 }
 
@@ -177,7 +175,8 @@ export function startGame({ id, strings, onHelp }) {
     async allow(bet) {
       const { balance } = wallet;
       if (balance < MIN_BET || (bet > balance && wallet.canRefill())) {
-        await offerFreeChips();
+        if (wallet.canRefill()) await offerFreeChips();
+        else showToast(t('wallet.finish'));
         return false;
       }
       if (bet > balance) {
@@ -185,7 +184,7 @@ export function startGame({ id, strings, onHelp }) {
         showToast(t('wallet.short'));
         return false;
       }
-      if (bet === balance && balance >= CONFIRM_ALL_FROM) {
+      if (bet === balance) {
         return Boolean(await openDialog({
           title: t('bet.allTitle'),
           body: `<p>${t('bet.all', { n: chips(balance) })}</p>`,

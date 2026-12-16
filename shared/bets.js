@@ -121,16 +121,21 @@ export function createBetStepper(id) {
   const [less, more] = el.querySelectorAll('button');
   const amount = el.querySelector('strong');
   let bet = LEVELS.includes(storage.get(`bet:${id}`)) ? storage.get(`bet:${id}`) : 100;
+  let levels = LEVELS;
   let disabled = false;
 
+  const showStake = n => {
+    amount.textContent = chips(n);
+    amount.classList.toggle('long-bet', n >= 10000);
+  };
   const render = () => {
-    amount.textContent = chips(bet);
-    const i = LEVELS.indexOf(bet);
+    showStake(bet);
+    const i = levels.indexOf(bet);
     less.disabled = disabled || i === 0;
-    more.disabled = disabled || i === LEVELS.length - 1 || LEVELS[i + 1] > Math.max(wallet.balance, MIN_BET);
+    more.disabled = disabled || i === levels.length - 1 || levels[i + 1] > Math.max(wallet.balance, MIN_BET);
   };
   const move = (d) => {
-    bet = LEVELS[LEVELS.indexOf(bet) + d];
+    bet = levels[levels.indexOf(bet) + d];
     storage.set(`bet:${id}`, bet);
     audio.play('chip');
     render();
@@ -143,9 +148,16 @@ export function createBetStepper(id) {
     get value() {
       return bet;
     },
+    showStake,
+    // Banker commission must come out to a whole number of chips.
+    setUnit(unit) {
+      levels = LEVELS.filter(n => n % unit === 0);
+      if (!levels.includes(bet)) bet = levels.filter(n => n <= bet).pop() || levels[0];
+      render();
+    },
     /** After a loss: lower the bet to the largest step the balance still covers. */
     fit() {
-      if (bet > wallet.balance && wallet.balance >= MIN_BET) bet = LEVELS.filter((n) => n <= wallet.balance).pop();
+      if (bet > wallet.balance && wallet.balance >= MIN_BET) bet = levels.filter((n) => n <= wallet.balance).pop() || levels[0];
       render();
     },
     setDisabled(v) {
