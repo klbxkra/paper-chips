@@ -6,11 +6,11 @@ Tagalog.
 
 | Game | Long-run return |
 |---|---|
-| **Perya 7s** · 3-reel slot machine | 94.8% |
+| **Ruby Sevens** · 3-reel slot machine | 94.8% |
 | **Color Game** · three dice, six colors | 92.1% |
 | **Blackjack** · 6 decks, dealer stands on 17, pays 3 to 2 | 99.5% with best play |
-| **Parol Nights** · five reels, three rows, five free spins | 94.7% |
-| **Fruit Falls** · match six or more anywhere, then tumble | About 95% |
+| **Star Lanterns** · five reels, three rows, five free spins | 94.7% |
+| **Orchard Gold** · match six or more anywhere, then tumble | About 95% |
 | **Baccarat** · eight decks, 5% Banker commission | 98.9% Banker, 98.8% Player, 85.6% Tie |
 | **Roulette** · single zero, one number or group per spin | 97.3% |
 | **Video Poker** · full-pay 9/6 Jacks or Better | 99.5% with best play |
@@ -44,7 +44,7 @@ node tools/check-odds.mjs        # work out every game's return from its real ru
 ```
 
 The odds tool enumerates all video poker deals and hold choices, weights baccarat and Lucky 9
-deals without replacement, and checks the prize tables. Fruit Falls and Blackjack use seeded
+deals without replacement, and checks the prize tables. Orchard Gold and Blackjack use seeded
 simulations with approximate 95% confidence intervals. The checks take longer than a normal
 game because they run millions of rounds.
 

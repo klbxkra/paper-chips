@@ -1,7 +1,8 @@
-/* PERYA 7s — a gold cabinet in a grand casino hall.
+@import '../../shared/cabinet.css';
+/* RUBY SEVENS — a gold cabinet in a grand casino hall.
    Pictures are in ./art. --cell is the width of one reel; the frame picture was drawn
    for a 0.19 edge, 0.05 between reels and a window 2.5 symbols tall. */
-.stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; }
+
 
 /* ---------- Symbols ---------- */
 .sym { display: block; width: 100%; height: 100%; background: center / contain no-repeat; }
@@ -37,7 +38,7 @@
 /* Pay board above the reels when there is room for it */
 .board {
   display: none;
-  width: 100%;
+  width: 97%;
   max-width: 26rem;
   padding: 0.5rem 0.8rem;
   border: 0.16rem solid transparent;
@@ -46,6 +47,11 @@
   box-shadow: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.6);
 }
 .stage.is-tall .board { display: block; }
+.board { padding: .26rem .55rem; border-radius: .42rem; }
+.board .pay-table { gap: .1rem 1rem; }
+.board .pay-row .sym { width: min(7.4cqw, 1.55rem); height: min(7.4cqw, 1.55rem); }
+.board .pay-row b { font: bold min(5.4cqw, 1rem) Georgia, serif; }
+.win-line { position: absolute; inset: 0; background: linear-gradient(transparent 49.7%, #b9001655 49.7% 50.3%, transparent 50.3%); }
 
 /* ---------- Cabinet ---------- */
 .cabinet { position: relative; flex: none; width: calc(var(--cell) * 3.48); height: calc(var(--cell) * 2.88); filter: drop-shadow(0 0.5rem 0.9rem rgba(0, 0, 0, 0.7)); }

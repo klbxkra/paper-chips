@@ -9,6 +9,9 @@
   /* Already dark: stops browsers' forced dark mode from repainting the game colours */
   color-scheme: dark;
   --panel: #3a0e17;
+  --brass: linear-gradient(112deg, #542807, #ffd384 9%, #935417 18%, #fff4bb 32%, #a46523 48%, #ffe093 68%, #814411 81%, #ffdf98 93%, #633614);
+  --walnut: url('./art/materials.webp') left center / 202% 100%;
+  --leather: url('./art/materials.webp') right center / 202% 100%;
   --line: rgba(255, 244, 217, 0.2);
   --cream: #fff4d9;
   --cream-dim: #c9cfe4;
@@ -320,9 +323,9 @@ html[data-layout='short-landscape'] .chip-rail .chip { width: 48px; height: 48px
   width: var(--card-w);
   height: calc(var(--card-w) * 1.4);
   overflow: hidden;
-  border-radius: calc(var(--card-w) * 0.08);
-  background: linear-gradient(135deg, #fffefa, #f8f1df);
-  box-shadow: 0 0 0 1px rgba(60, 40, 10, 0.45), 0 calc(var(--card-w) * 0.03) calc(var(--card-w) * 0.09) rgba(0, 0, 0, 0.55);
+  border-radius: calc(var(--card-w) * 0.068);
+  background: linear-gradient(128deg, #fffbf2, #fff 53%, #eee7d8);
+  box-shadow: inset 0 0 0 .6px #fff, 0 1px 0 #c5b59f, 0 2px 2px #0006, 0 5px 8px #07031266;
   color: var(--card-black);
   font-family: var(--sans);
 }
@@ -330,12 +333,27 @@ html[data-layout='short-landscape'] .chip-rail .chip { width: 48px; height: 48px
 .card.suit-2 { color: var(--card-diamond); }
 .card.suit-3 { color: var(--card-club); }
 .pip { display: block; fill: currentColor; }
-.card-corner { position: absolute; top: 3%; left: 5%; z-index: 1; width: 33%; text-align: center; line-height: 0.95; }
-.card-corner b { display: block; margin: 0 -20%; font-size: calc(var(--card-w) * 0.38); font-weight: 900; letter-spacing: -0.07em; }
-.card-corner .pip { width: 76%; margin: 4% auto 0; }
-.card > .pip { position: absolute; right: 8%; bottom: 7%; width: 56%; }
-/* Court cards: the portrait is drawn to leave room for the corner number */
-.card-court { position: absolute; inset: 0; background: center / 100% 100% no-repeat; }
+.card-corner {
+  position: absolute; top: 3%; left: 2%; z-index: 1; width: 24%;
+  font-family: 'Arial Narrow', Arial, sans-serif; text-align: center; line-height: .9;
+}
+.card.rank-10 .card-corner b { transform: scaleX(.65); }
+.card-corner:last-child { top: auto; left: auto; right: 2%; bottom: 3%; transform: rotate(180deg); }
+.card-corner b {
+  display: block; margin: 0 -42%; font-size: calc(var(--card-w) * .335);
+  font-weight: 850; letter-spacing: -.065em; transform: scaleX(.8);
+}
+.card-corner .pip { width: 82%; margin: 3% auto 0; }
+.card .face { width: 100%; display: block; fill: currentColor; }
+.portrait {
+  position: absolute; inset: 6% 25%; overflow: hidden;
+  background: linear-gradient(90deg, #c29851, #fff0c3, #c29851);
+  border: 1px solid currentColor;
+}
+.card-court {
+  position: absolute; inset: 0 0 49%; background: 76% 1% / 174% auto no-repeat;
+}
+.card-court + .card-court { inset: 49% 0 0; transform: rotate(180deg); }
 .court-jack-0 { background-image: url('./art/jack-0.webp'); }
 .court-jack-1 { background-image: url('./art/jack-1.webp'); }
 .court-jack-2 { background-image: url('./art/jack-2.webp'); }
@@ -459,8 +477,67 @@ html[data-layout='short-landscape'] .chip-rail .chip { width: 48px; height: 48px
 .in-game .table { overflow-x: clip; }
 .fx-coins { position: fixed; inset: 0; z-index: 80; width: 100%; height: 100%; pointer-events: none; }
 
+/* Dark leather and inset brass instrument panels around the play surface. */
+.in-game::before {
+  background: linear-gradient(#0c0704ab, #070403e8), url('./art/hall-tall.webp') center/cover;
+}
+.in-game .shell-header {
+  background: linear-gradient(#ffffff12, #0009), var(--leather);
+  border-bottom: 1px solid #a87937;
+}
+.in-game .head-btn, .controls .step, .controls .btn-clear, .in-game .moves .btn:not(.btn-main) {
+  border: 1px solid transparent;
+  background: linear-gradient(#504b45, #2b2724 45%, #191614 51%, #292420) padding-box,
+    var(--brass) border-box;
+  box-shadow: 0 2px 3px #000b, inset 0 1px 2px #fff4;
+  border-radius: .55rem;
+}
+.in-game .head-btn { min-height: 44px; }
+.in-game .shell-header h1 { font-family: Georgia, serif; color: #ffdfa0; text-shadow: 0 2px 1px #000; }
+.in-game .wallet-bar {
+  background: linear-gradient(#ffffff0d, #0002 48%, #0006 50%), #121216;
+  border-color: #6a5133; border-top: 0; border-radius: 0 0 .55rem .55rem;
+  box-shadow: inset 0 3px 8px #000;
+}
+.wallet-sum strong, .step-value strong {
+  color: #ffdc81; font-family: 'Consolas', 'Menlo', monospace;
+  font-variant-numeric: tabular-nums; text-shadow: 0 0 .4rem #ec880049;
+}
+.step-value, .say {
+  background: linear-gradient(#fff1, #0000 47%, #0005 52%), #151310;
+  border: 1px solid #92683e; border-radius: .4rem;
+}
+.in-game .btn-play {
+  border: 2px solid transparent;
+  border-radius: .7rem;
+  background: linear-gradient(#fff0a5, #ffd35a 45%, #e19420 51%, #ffc552 95%) padding-box,
+    var(--brass) border-box;
+  box-shadow: inset 0 0 0 1px #783606, inset 0 3px 3px #fffa, 0 3px 0 #633412, 0 5px 7px #0007;
+}
+.in-game .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 2px 5px #0006; }
+.chip-rail {
+  border-block: 2px solid #734326; padding-inline: .4rem; border-radius: .55rem;
+  background: linear-gradient(#11080480, transparent, #17060066), var(--walnut);
+  box-shadow: inset 0 4px 6px #000b, inset 0 -1px 1px #ffefad66;
+}
+.chip-rail .chip { box-shadow: 0 2px 0 #191218, 0 4px 4px #000c; }
+@media (max-width: 380px) {
+  .chip-rail .chip { width: min(16.5vw, 3.2rem); height: min(16.5vw, 3.2rem); }
+  .chip-rail { gap: .1rem; padding-inline: .23rem; }
+}
+@media (min-aspect-ratio: 1 / 1) {
+  .in-game::before { background: linear-gradient(#0c0704ab, #070403e8), url('./art/hall-wide.webp') center/cover; }
+}
+
+/* Fit the longer machine names without taking space from the tap targets. */
+@media (max-width: 460px) {
+  .in-game .shell-header { gap: .28rem; padding-inline: .42rem; }
+  .in-game .head-btn { padding-inline: .38rem; min-width: 44px; }
+  .in-game .shell-header h1 { font-size: min(4.8vw, 1.2rem); letter-spacing: 0; }
+  html[data-text-size='larger'] .in-game .shell-header h1 { font-size: min(4.5vw, 1.2rem); }
+}
 /* ---------- Less movement ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }
 }
-html[data-reduce-motion] *, html[data-reduce-motion] *::before, html[data-reduce-motion] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+html[data-reduce-motion] *, html[data-reduce-motion] *::before, html[data-reduce-motion] *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; }

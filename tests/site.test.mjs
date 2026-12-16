@@ -75,6 +75,21 @@ test('the service worker only deletes its own caches', () => {
   assert.match(read('sw.js'), /key\.startsWith\(CACHE_PREFIX\) && key !== CACHE_NAME/);
 });
 
+test('game art and imported styles are available offline', () => {
+  const offline = new Set(files.map(f => pathToFileURL(ROOT + f).href));
+  for (const f of textFiles.filter(f => f.endsWith('.css'))) {
+    const base = pathToFileURL(ROOT + f);
+    for (const [, ref] of read(f).matchAll(/(?:url\(|@import\s+)['"]?(\.{1,2}\/[^'")\s]+)/g)) {
+      assert.ok(offline.has(new URL(ref, base).href), `${f} → ${ref}`);
+    }
+  }
+  // Relative URLs inside shared CSS variables resolve at the *use* site.
+  // The two material variables are relative to shared/, not to games/<id>/.
+  for (const css of files.filter(f => f.startsWith('games/') && f.endsWith('.css'))) {
+    assert.doesNotMatch(read(css), /var\(--(leather|walnut)\)/, css);
+  }
+});
+
 test('every import and linked file exists', () => {
   for (const f of textFiles) {
     for (const [, path] of read(f).matchAll(/(?:from |import |src=|href=)["'](\.[^"'$]*)["']/g)) {

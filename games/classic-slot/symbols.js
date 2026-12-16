@@ -1,4 +1,4 @@
-/** PERYA 7s — symbol pictures. The files are in ./art; style.css links each class to its file. */
+/** RUBY SEVENS — symbol pictures. The files are in ./art; style.css links each class to its file. */
 export const SYMBOL_NAMES = {
   en: { seven: 'seven', bar: 'bar', parol: 'parol', bell: 'bell', mango: 'mango', kalamansi: 'kalamansi' },
   tl: { seven: 'siyete', bar: 'bar', parol: 'parol', bell: 'kampana', mango: 'mangga', kalamansi: 'kalamansi' },

@@ -1,31 +1,58 @@
 body { --trim: #a02b55; --trim-deep: #550625; }
-.stage { display: grid; grid-template-rows: 16% 1fr 44px; gap: 4px; }
+.stage {
+  display: grid; grid-template-rows: 18% 1fr 44px; gap: 7px;
+  background: linear-gradient(#0003, #0006), url('../../shared/art/materials.webp') left center / 202% 100%;
+  padding: 6px; border-radius: .8rem; border: 1px solid #daab66;
+}
 .calls, .stage label {
   display: flex; align-items: center; justify-content: center; gap: .45rem;
   font-size: min(5vw, 1rem); font-weight: 800;
 }
+.calls {
+  background: linear-gradient(#040204, #372c26 54%, #140c0c 82%, #000);
+  box-shadow: inset 0 3px 5px #000b, 0 1px 0 #ffe6bc88; border-radius: .5rem;
+}
 .calls b {
-  display: grid; place-items: center;
-  width: min(14vw, var(--stage-h) * .13, 4rem); aspect-ratio: 1;
-  background: radial-gradient(circle at 37% 24%, white, #fcead3 50%, #9b6c50 87%);
-  color: #321633; border-radius: 50%; box-shadow: 0 3px 5px #0009;
-  font-size: min(4.5vw, var(--stage-h) * .043, 1.1rem);
+  display: grid; place-items: center; position: relative;
+  width: min(14vw, var(--stage-h) * .136, 4rem); aspect-ratio: 1;
+  color: #170b24; border-radius: 50%; box-shadow: 0 3px 6px #000b;
+  font: 900 min(3.6vw, var(--stage-h) * .035, 1.1rem) Arial, sans-serif;
+  background: radial-gradient(circle at 46% 48%, #fffcf4 48%, transparent 49%), var(--ball);
 }
-.calls b:last-child { background: radial-gradient(circle at 37% 24%, white, #ffcf4f 50%, #cb5504 90%); transform: scale(1.15); }
-.calls:not(:has(b)) { text-shadow: 0 2px 5px #000; background: #30041caa; border-radius: .6rem; }
+.calls b::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: radial-gradient(ellipse at 34% 13%, #fff, transparent 18%),
+    radial-gradient(circle at 40% 33%, transparent 42%, #320c1855 66%, #110508bc 81%);
+}
+.ball-0 { --ball: #2676ec; }
+.ball-1 { --ball: #ec323d; }
+.ball-2 { --ball: #fffdf7; }
+.ball-3 { --ball: #16ac57; }
+.ball-4 { --ball: #ffc226; }
+.calls b:last-child { transform: scale(1.16); box-shadow: 0 0 0 1px #fae4a5, 0 2px 4px #000; }
 .ticket {
-  display: grid; grid-template: .8fr repeat(5, 1fr) / repeat(5, 1fr);
-  border: 2px solid #ffd88b; border-radius: .85rem; gap: 4px; padding: 5px;
-  background: linear-gradient(#aa1942, #520d29); text-align: center;
-  font-size: min(6vw, var(--stage-h) * .063, 1.45rem);
+  display: grid; grid-template: .93fr repeat(5, 1fr) / repeat(5, 1fr);
+  border-radius: .3rem; gap: 1px; padding: 0 5px 5px;
+  background: #982346; text-align: center;
+  border: 3px solid #fff1d2; box-shadow: 0 3px 6px #0009;
+  font-size: min(6.6vw, var(--stage-h) * .066, 1.55rem);
 }
-.ticket b { color: #ffdf85; line-height: 1; align-self: center; }
+.ticket b {
+  color: #fff5d3; font: 900 1.1em/1 Georgia, serif; align-self: center;
+  text-shadow: 1px 2px 0 #440519;
+}
 .ticket button {
-  background: linear-gradient(#fffef6, #eed6bc); color: #391830;
-  border: 0; font-weight: 900; line-height: 1; border-radius: .32rem; padding: 0;
+  background: #fffaf0; color: #291726; border: 0; padding: 0; position: relative;
+  font: 800 1em/1 Arial, sans-serif; container-type: size;
 }
 .ticket .available { background: #ffe188; outline: 2px dashed #7b2200; outline-offset: -4px; }
-.ticket .marked { background: radial-gradient(circle, #d92757 30%, #8a0028 65%, #fff8da 67%); color: white; }
-.ticket .line { background: #13794b; color: white; }
-.stage label { background: #30041ccd; border-radius: .5rem; }
+.ticket .marked::after, .ticket .line::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: min(86cqw, 92cqh); aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-12deg); border-radius: 49% 53% 45% 51%;
+  background: radial-gradient(ellipse, #ff275662 48%, #fa164b9c 70%, transparent 74%);
+  border: 1px dashed #e2175470; mix-blend-mode: multiply;
+}
+.ticket .line { background: #116c44; color: white; }
+.ticket .line::after { background: none; border: 2px solid #ffef89; mix-blend-mode: normal; }
+.stage label { background: #1b090abe; border-radius: .5rem; }
 .stage input { width: 24px; height: 24px; accent-color: #ffbf40; }

@@ -1,4 +1,4 @@
-/** PERYA 7s — screen */
+/** RUBY SEVENS — screen */
 import { audio } from '../../shared/audio.js';
 import { createBetStepper } from '../../shared/bets.js';
 import { createBigWin, throwCoins } from '../../shared/fx.js';
@@ -24,6 +24,7 @@ const game = startGame({
   },
 });
 wallet.refundOpen(ID);
+document.body.classList.add('slot-machine');
 
 audio.register({
   reelStop({ tone, noise }) {
@@ -47,6 +48,7 @@ function payTable() {
 
 /* ---------- Cabinet ---------- */
 game.stage.innerHTML = `
+  <div class="marquee" aria-hidden="true"></div>
   <div class="board"><div class="pay-table">${payTable()}</div></div>
   <div class="cabinet" role="img">
     ${'<div class="reel"><div class="strip"><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div></div></div>'.repeat(3)}
@@ -68,13 +70,13 @@ let endShow = () => {}; // clears the last win's coins and numbers
 function fit() {
   if (spinning) return; // resized mid-spin: refit when the reels stop
   const w = game.stage.clientWidth;
-  const h = game.stage.clientHeight;
-  const size = (room) => Math.floor(Math.min(w / 3.5, room / 2.92, 170));
+  const h = game.stage.clientHeight - game.stage.querySelector('.marquee').offsetHeight - 24;
+  const size = (room) => Math.floor(Math.min((w - 12) / 3.5, room / 2.92, 170));
   game.stage.classList.add('is-tall');
   const withBoard = size(h - board.offsetHeight - 10);
   const alone = size(h);
   // The board only earns its place if the reels stay big
-  const tall = withBoard >= 74 && withBoard >= alone * 0.65;
+  const tall = withBoard >= 74 && withBoard >= alone * 0.81;
   game.stage.classList.toggle('is-tall', tall);
   cell = Math.max(40, tall ? withBoard : alone);
   cabinet.style.setProperty('--cell', `${cell}px`);

@@ -1,9 +1,9 @@
 /** Text used by more than one screen. Keep en and tl in step (tests check this). */
 export const STRINGS = {
   en: {
-    'game.parol-nights': 'Parol Nights',
+    'game.parol-nights': 'Star Lanterns',
     'about.parol-nights': 'Light three lanterns for free spins',
-    'game.fruit-falls': 'Fruit Falls',
+    'game.fruit-falls': 'Orchard Gold',
     'about.fruit-falls': 'Match six anywhere and watch them tumble',
     'game.baccarat': 'Baccarat',
     'about.baccarat': 'Pick Player, Banker or Tie',
@@ -37,7 +37,7 @@ export const STRINGS = {
     'help.auto': 'With auto-daub, about {n} chips come back per 100 bet over time. Missed marks can lower that return.',
     'app.name': 'Paper Chips',
     'app.tagline': 'Free chips. No ads. No real money.',
-    'game.classic-slot': 'Perya 7s',
+    'game.classic-slot': 'Ruby Sevens',
     'game.color-game': 'Color Game',
     'game.blackjack': 'Blackjack',
     'about.classic-slot': 'Match three on the middle line',
@@ -117,9 +117,9 @@ export const STRINGS = {
   },
 
   tl: {
-    'game.parol-nights': 'Parol Nights',
+    'game.parol-nights': 'Star Lanterns',
     'about.parol-nights': 'Tatlong parol para sa libreng ikot',
-    'game.fruit-falls': 'Fruit Falls',
+    'game.fruit-falls': 'Orchard Gold',
     'about.fruit-falls': 'Pagsamahin ang anim na magkakatulad',
     'game.baccarat': 'Baccarat',
     'about.baccarat': 'Pumili ng Player, Banker o Tabla',
@@ -153,7 +153,7 @@ export const STRINGS = {
     'help.auto': 'Sa awtomatikong pagmamarka, mga {n} ang bumabalik sa bawat 100 chips sa katagalan. Mas kaunti kung may hindi namarkahan.',
     'app.name': 'Paper Chips',
     'app.tagline': 'Libreng chips. Walang ads. Walang totoong pera.',
-    'game.classic-slot': 'Perya 7s',
+    'game.classic-slot': 'Ruby Sevens',
     'game.color-game': 'Color Game',
     'game.blackjack': 'Blackjack',
     'about.classic-slot': 'Pagtapatin ang tatlo sa gitnang linya',

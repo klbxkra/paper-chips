@@ -1,7 +1,7 @@
 /**
  * The long-run return of every game, worked out from the real rules:
  *   node tools/check-odds.mjs [blackjack hands, default 5000000]
- * Blackjack and Fruit Falls use seeded simulations. Other games use exact calculations.
+ * Blackjack and Orchard Gold use seeded simulations. Other games use exact calculations.
  */
 import { pathToFileURL } from 'node:url';
 import { evaluate, REEL } from '../games/classic-slot/engine.js';
@@ -81,13 +81,13 @@ export function blackjackReturn(hands, seed = 1, choose = basicStrategy) {
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const slot = slotReturn();
-  console.log(`Perya 7s    ${slot.pct.toFixed(2)}% (wins ${slot.hitPct.toFixed(1)}% of spins)`);
+  console.log(`Ruby Sevens    ${slot.pct.toFixed(2)}% (wins ${slot.hitPct.toFixed(1)}% of spins)`);
   console.log(`Color Game  ${colorReturn().pct.toFixed(2)}%`);
   const bj = blackjackReturn(Number(process.argv[2]) || 5_000_000);
   console.log(`Blackjack   ${bj.pct.toFixed(2)}% ± ${bj.error.toFixed(2)} with basic strategy`);
-  console.log(`Parol Nights  ${parolReturn().toFixed(2)}%`);
+  console.log(`Star Lanterns  ${parolReturn().toFixed(2)}%`);
   const fruit = fruitReturn(2_000_000);
-  console.log(`Fruit Falls   ${fruit.pct.toFixed(2)}% ± ${fruit.error.toFixed(2)}`);
+  console.log(`Orchard Gold   ${fruit.pct.toFixed(2)}% ± ${fruit.error.toFixed(2)}`);
   for (const [side, value] of Object.entries(baccaratReturns())) console.log(`Baccarat ${side}  ${value.toFixed(2)}%`);
   console.log(`Roulette      ${rouletteReturns()[0].toFixed(2)}%`);
   console.log(`Video Poker   ${pokerReturn().toFixed(2)}% with best play`);

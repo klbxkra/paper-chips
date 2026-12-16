@@ -1,7 +1,15 @@
 @import '../../shared/nine.css';
 body { --trim: #12705b; --trim-deep: #06372c; }
 .ribbon {
-  text-align: center; background: #05261dbb; border-block: 1px solid var(--gold-line);
-  color: #ffdb87; padding: .32rem; font-weight: 800; font-size: min(4.5vw, 1rem);
+  text-align: center; background: linear-gradient(90deg, transparent, #05261dbb 20% 80%, transparent); font-family: Georgia, serif; border-block: 1px solid var(--gold-line);
+  color: #ffdb87; padding: .32rem 0; font-weight: 800; font-size: min(4.5vw, 1rem);
 }
 .controls-row .btn { flex: 1; padding: 0 .3rem; font-size: min(5.5vw, 1.3rem); }
+.nine-table::before {
+  content: '9'; position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%); display: grid; place-items: center;
+  color: #f5d68c; font: bold min(6cqh, 1.7rem)/1 Georgia, serif;
+  width: min(10cqh, 2.4rem); aspect-ratio: 1; border-radius: 50%;
+  border: 3px double #e7c184; background: #06432d; pointer-events: none;
+}
+.nine-table { position: relative; }

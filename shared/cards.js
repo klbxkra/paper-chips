@@ -36,6 +36,30 @@ export function cardEl(id) {
   return el;
 }
 
+// Locations on a 100 × 140 card. The lower pips face the opposite player.
+const pairAt = y => [[37, y], [63, y]];
+const four = [...pairAt(25), ...pairAt(115)];
+const six = [...four, ...pairAt(70)];
+const eight = [...four, ...pairAt(55), ...pairAt(85)];
+const PIPS = [
+  [], [[50, 70]], [[50, 25], [50, 115]], [[50, 25], [50, 70], [50, 115]],
+  four, [...four, [50, 70]], six, [...six, [50, 47]],
+  [...six, [50, 47], [50, 93]], [...eight, [50, 70]],
+  [...eight, [50, 40], [50, 100]],
+];
+
+function face(rank, suit) {
+  const court = { 11: 'jack', 12: 'queen', 13: 'king' }[rank];
+  if (court) {
+    const portrait = `<i class="card-court court-${court}-${suit}"></i>`;
+    return `<i class="portrait">${portrait}${portrait}</i>`;
+  }
+  const size = rank === 1 ? .52 : rank < 4 ? .27 : .199;
+  const shapes = PIPS[rank].map(([x, y]) =>
+    `<path transform="translate(${x} ${y}) scale(${y > 70 ? -size : size}) translate(-50 -50)" d="${SUIT_PATHS[suit]}"/>`);
+  return `<svg class="face" viewBox="0 0 100 140" aria-hidden="true">${shapes.join('')}</svg>`;
+}
+
 /** Show `id` (or the back, for null) on an existing card element. */
 export function turnCard(el, id) {
   el.dataset.card = id === null ? 'back' : String(id);
@@ -45,9 +69,10 @@ export function turnCard(el, id) {
     el.innerHTML = '';
     return;
   }
-  el.className = `card suit-${suitOf(id)}`;
+  el.className = `card suit-${suitOf(id)} rank-${rankOf(id)}`;
   el.setAttribute('aria-label', cardName(id));
   const suit = suitOf(id);
-  const court = { 11: 'jack', 12: 'queen', 13: 'king' }[rankOf(id)];
-  el.innerHTML = `<span class="card-corner"><b>${RANKS[rankOf(id)]}</b>${pip(suit)}</span>${court ? `<i class="card-court court-${court}-${suit}"></i>` : pip(suit)}`;
+  const rank = rankOf(id);
+  const corner = `<span class="card-corner"><b>${RANKS[rank]}</b>${pip(suit)}</span>`;
+  el.innerHTML = corner + face(rank, suit) + corner;
 }

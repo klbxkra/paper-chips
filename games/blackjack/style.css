@@ -18,13 +18,14 @@
   border: 0.45rem solid transparent;
   background:
     linear-gradient(#11764a, #11764a) padding-box,
-    linear-gradient(#6b3a1b, #3a1b0a 45%, #5a2e13) border-box;
-  box-shadow: 0 0.5rem 1.4rem rgba(0, 0, 0, 0.7), inset 0 0 0 0.1rem #d8a136;
+    linear-gradient(#ffdd9780, transparent 4% 94%, #170600a8) border-box,
+    url('../../shared/art/materials.webp') left center / 202% 100% border-box;
+  box-shadow: 0 .5rem 1.4rem #000b, 0 0 0 1px #c99358, inset 0 0 0 .1rem #d8a136;
 }
 .stage::after {
   inset: 0.45rem;
   border-radius: 0.8rem 0.8rem 3rem 3rem;
-  background: radial-gradient(ellipse at 50% 35%, rgba(150, 255, 200, 0.2), rgba(0, 24, 12, 0.02) 50%, rgba(0, 18, 9, 0.62)), url('../../shared/art/felt-green.webp') center / 128px;
+  background: radial-gradient(ellipse at 50% 35%, rgba(150, 255, 200, 0.13), rgba(0, 24, 12, 0.22) 50%, rgba(0, 18, 9, 0.62)), url('../../shared/art/felt-green.webp') center / 128px;
   box-shadow: inset 0 0.3rem 1rem rgba(0, 0, 0, 0.6), inset 0 0 0 0.1rem #d8a136;
 }
 .stage > .seat, .words, .hands { position: relative; z-index: 1; }
@@ -35,6 +36,26 @@
 .words text { fill: #f2c14e; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; font-variant-numeric: lining-nums; text-anchor: middle; }
 .words .small { fill: rgba(255, 244, 217, 0.85); }
 
+/* The card shoe and gold foil arc stay visible between hands. */
+.dealer .cards.is-empty::before {
+  background: #611920 url('../../shared/art/card-back.webp') center / cover;
+  border: 3px solid #f6ead4; transform: rotate(7deg) scale(.84);
+  box-shadow: 1px 2px #d8cdb3, 2px 3px #80725f, 2px 5px #e3d8bf, 3px 7px #756b59, 5px 10px 8px #0009;
+}
+.words { filter: drop-shadow(0 1px 1px #0006); }
+.words path { fill: none; }
+.words .rule { stroke: #f1c675a8; stroke-width: 1.5; }
+.seat-top { font-family: Georgia, serif; }
+.cards .card:nth-child(even) { rotate: 2deg; }
+.cards .card:nth-child(odd) { rotate: -2deg; }
+.stage.is-low:not(.is-split) .words {
+  display: block; position: absolute; left: 8%; width: 84%; top: 50%;
+  height: min(14%, 3rem); transform: translateY(-50%);
+}
+.stage.is-low:not(.is-split) { --room: calc(2rem + var(--stage-h) * .15); }
+.stage.is-low:not(.is-split) .hands .seat .cards.is-empty { min-width: 0; }
+.stage.is-low:not(.is-split) .dealer .cards { min-width: 0; }
+.is-low .seat-top { text-align: center; }
 /* ---------- Seats ---------- */
 .seat { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-width: 0; }
 .seat-top { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.2rem; font-size: 1.05rem; font-weight: 800; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }

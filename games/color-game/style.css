@@ -24,13 +24,13 @@
   align-items: center;
   justify-content: center;
   height: calc(var(--stage-h) * 0.36);
-  border: 0.24rem solid transparent;
+  border: .38rem solid transparent;
   border-radius: 1.3rem;
   background:
     radial-gradient(ellipse at 50% 25%, rgba(150, 190, 255, 0.3), rgba(0, 4, 26, 0.05) 45%, rgba(0, 4, 26, 0.72)) padding-box,
     url('../../shared/art/felt-blue.webp') center / 128px padding-box,
-    var(--gold) border-box;
-  box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.65);
+    url('../../shared/art/materials.webp') left center / 202% 100% border-box;
+  box-shadow: 0 0 0 1px #c89143, inset 0 0 0 1px #efcd76, 0 5px 10px #0007;
 }
 /* The shade of the raised rim */
 .tray::before { content: ''; position: absolute; inset: 0; border-radius: 1.05rem; box-shadow: inset 0 0.5rem 1.1rem rgba(0, 0, 0, 0.7), inset 0 0 0 0.1rem rgba(0, 0, 0, 0.5); }
@@ -63,12 +63,12 @@
   display: grid;
   flex: 1;
   grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
-  gap: 0.35rem;
+  gap: .14rem;
   min-height: 0;
   padding: 0.4rem;
   border: 0.16rem solid transparent;
   border-radius: 1.1rem;
-  background: linear-gradient(#0a1233, #050918) padding-box, var(--gold) border-box;
+  background: url('../../shared/art/materials.webp') right center / 202% 100% padding-box, var(--brass) border-box;
   box-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.6);
 }
 .spot {
@@ -80,31 +80,37 @@
   padding: 0.35rem 0.2rem 0.3rem;
   overflow: hidden;
   border: 0.12rem solid #e0ab3f;
-  border-radius: 0.75rem;
+  border-radius: .35rem;
   background: radial-gradient(ellipse at 50% 15%, var(--c) 30%, var(--c2) 125%);
   box-shadow: inset 0 0.12rem 0.1rem rgba(255, 255, 255, 0.45), inset 0 -0.5rem 0.9rem rgba(0, 0, 0, 0.22);
   color: var(--on);
 }
+.spot::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: url('../../shared/art/felt-blue.webp') center / 128px;
+  mix-blend-mode: luminosity; opacity: .17;
+}
+.spot-name { position: relative; }
 .spot:active { filter: brightness(1.12); }
 .spot-name { display: flex; align-items: center; gap: 0.3rem; font-size: 1.1rem; font-weight: 900; line-height: 1.1; }
 .spot-name svg { width: 1.2rem; height: 1.2rem; }
 /* The ring where the chips go */
 .spot-bet { --s: min(calc(var(--stage-w) * 0.15), calc(var(--stage-h) * 0.135), 6rem); position: relative; display: flex; flex: 1; align-items: center; justify-content: center; min-height: 0; width: 100%; }
-.spot-bet::before { content: ''; position: absolute; width: calc(var(--s) * 1.22); height: calc(var(--s) * 1.22); border: 0.12rem solid currentColor; border-radius: 50%; opacity: 0.35; }
+.spot-bet::before { content: ''; position: absolute; width: calc(var(--s) * 1.22); height: calc(var(--s) * 1.22); border: 0.12rem solid currentColor; border-radius: 50%; opacity: .5; outline: 1px solid currentColor; outline-offset: 2px; }
 .mat.is-done .spot:not(.is-out) { filter: brightness(0.42) saturate(0.75); }
 .spot.is-out { border-color: #ffe9a0; }
 .spot.is-hit { box-shadow: 0 0 0 0.2rem #ffdc6b, 0 0 1.4rem 0.3rem rgba(255, 205, 70, 0.9); z-index: 1; }
 .spot-times { position: absolute; right: 0.3rem; bottom: 0.3rem; padding: 0 0.4rem; border: 0.1rem solid #e0ab3f; border-radius: 0.5rem; background: #14060a; color: #ffd34d; font-size: 1.1rem; font-weight: 900; }
 
 /* A low table (small phone, big text, or sideways) */
-.is-low .tray { --die: min(calc(var(--stage-h) * 0.4), calc(var(--stage-w) * 0.4)); height: calc(var(--stage-h) * 0.28); }
+.is-low .tray { --die: min(calc(var(--stage-h) * .37), calc(var(--stage-w) * .4)); height: calc(var(--stage-h) * .325); }
 .is-low .mat { gap: 0.2rem; padding: 0.2rem; }
 .is-low .spot { padding: 0.15rem 0.1rem 0.1rem; }
 .is-low .spot-name { font-size: 0.92rem; }
 .is-low .spot-name svg { width: 0.95rem; height: 0.95rem; }
 .is-low .spot-bet { --s: calc(var(--stage-h) * 0.145); }
 .is-low .spot-bet::before { width: calc(var(--s) * 1.1); height: calc(var(--s) * 1.1); border-width: 0.08rem; }
-.is-low .dice { top: -4%; }
+.is-low .dice { top: 0; }
 .is-low .spot.is-out .spot-bet { padding-right: 1.9rem; }
 .is-low .spot.is-out .spot-bet::before { display: none; }
 .is-low .stack { --n: 1 !important; }

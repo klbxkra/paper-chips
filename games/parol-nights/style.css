@@ -1,4 +1,21 @@
 @import '../../shared/reels.css';
-body { --trim: #493187; --trim-deep: #180c44; --light: #d24992; }
-.stage { --width: min(17.8cqw, 18cqh); --height: min(22cqw, 18cqh); }
-.tile + .tile { border-top: 1px solid #9f77544a; }
+.stage {
+  --glass: #181249;
+  --shine: #49318d;
+  --columns: 5;
+  --rows: 3;
+}
+.strip + .strip { border-left: 2px solid #e8b870; }
+.tile + .tile { border-top: 1px solid #f2c4ff42; }
+.glass-pays { display: none; }
+@container (min-height: 430px) and (max-aspect-ratio: 4/5) {
+  .glass-pays {
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    width: 97%; padding: .2rem .1rem; background: #08021bbb;
+    border-block: 1px solid #b58444; text-align: center;
+    font-size: min(3.85cqw, 3cqh); line-height: 1.15; font-weight: 800; color: #ffdb83;
+  }
+  .glass-pays b { grid-column: 1/-1; color: #fff6da; }
+  .glass-pays .reel-icon { width: min(8.6cqw, 6cqh); margin: 2px auto; }
+  .glass-pays span + span { border-left: 1px solid #ffd87140; }
+}

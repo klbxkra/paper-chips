@@ -1,56 +1,46 @@
+@import '../../shared/wheel.css';
 body { --trim: #136348; --trim-deep: #06281d; }
 .stage {
-  display: grid; gap: 5px; grid-template-rows: minmax(0, 1fr) 42px 55%;
-  background: #084c2a url('../../shared/art/felt-green.webp') center/cover;
-  border-radius: 1rem; padding: 5px; border: 1px solid var(--gold-line);
-  box-shadow: inset 0 0 2rem #0009;
+  display: grid; gap: 6px; grid-template-rows: minmax(0, 1fr) 40px 51%;
+  background: radial-gradient(ellipse at center, #0f7540aa, #00170bb3), url('../../shared/art/felt-green.webp') center/142px;
+  border-radius: 1.3rem; padding: 7px; border: 2px solid #e4bc78;
+  box-shadow: inset 0 0 1.5rem #0009;
 }
-.track { container-type: size; display: grid; place-items: center; }
-.wheel {
-  position: relative; width: min(100cqw, 100cqh); aspect-ratio: 1; border-radius: 50%;
-  background: var(--gold); box-shadow: 0 3px 9px #000b; container-type: inline-size;
+.track { container-type: size; display: grid; place-items: center; position: relative; }
+.track .wheel { width: min(98cqw, 97cqh); }
+.track strong:not(:empty) {
+  position: absolute; left: 2%; top: 50%; transform: translateY(-50%); display: grid; place-items: center;
+  width: min(17cqw, 6rem); aspect-ratio: 1; font-size: min(8cqw, 2.4rem);
+  border: 2px solid #edd29e; border-radius: 50%; box-shadow: 0 3px 8px #0009;
 }
-.disc {
-  position: absolute; inset: 4%; border-radius: 50%;
-  background: conic-gradient(from -4.865deg, #10954b 9.73deg, transparent 9.73deg),
-    repeating-conic-gradient(from -4.865deg, #1b1320 0deg 9.73deg, #c81925 9.73deg 19.46deg);
-  box-shadow: inset 0 0 0 2px #341109;
-  transition: transform 1.7s cubic-bezier(.15,.62,.18,1);
-}
-.disc b {
-  position: absolute; inset: 4%; text-align: center; line-height: 1;
-  font-size: 5.1cqw; color: white;
-}
-.disc::after {
-  content: ''; position: absolute; inset: 15%; border-radius: 50%;
-  background: repeating-radial-gradient(#421807, #a14a1e 7%, #602009 9%);
-  border: 2cqw solid #e8b351;
-}
-.wheel::after {
-  content: ''; position: absolute; top: -1%; left: 45%; width: 10%; height: 9%;
-  clip-path: polygon(0 0, 100% 0, 50% 100%); background: ivory;
-}
-.wheel strong {
-  position: absolute; inset: 27%; display: grid; place-items: center;
-  background: var(--gold); border-radius: 50%; border: 2px solid #ffe187;
-  color: #fff; text-shadow: 0 1px 3px black; font-size: 23cqw;
-}
-.tabs, .layout { display: grid; gap: 3px; grid-template-columns: 1fr 1fr; }
+@container (aspect-ratio < 1.55) { .track strong:not(:empty) { top: 82%; } }
+.tabs, .layout { display: grid; grid-template-columns: 1fr 1fr; }
 .stage button {
-  padding: 0; background: #064838; font-weight: 800; font-size: min(5vw, 1.1rem);
-  border-radius: .4rem; border: 1px solid #ffe4ad99; line-height: 1;
+  padding: 0; background: none; font-weight: 800; font-size: min(5vw, 1.1rem);
+  line-height: 1; border: none; text-shadow: 0 1px 2px #0007;
 }
-.tabs button { background: #061d17; }
-.tabs button[aria-pressed=true] { background: var(--gold); color: #341109; }
-.layout { grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
+.tabs { border-radius: .5rem; overflow: hidden; border: 1px solid #dbbd80; }
+.tabs button { background: #0815099c; }
+.tabs button[aria-pressed=true] { background: var(--gold); color: #341109; text-shadow: none; }
+.layout { grid-template: repeat(3, 1fr) / repeat(3, 1fr); border: 1px solid #fff4d1; border-radius: .4rem; overflow: hidden; }
+.layout button { border: 1px solid #fff4d1aa; position: relative; }
 .layout.numbers { grid-template: repeat(6, 1fr) / repeat(7, 1fr); }
 .layout .green { grid-row: span 6; }
-.stage .red { background: linear-gradient(#e43641, #970621); }
-.stage .black { background: linear-gradient(#362c3b, #08070d); }
-.stage .green { background: #139556; }
-.layout [aria-pressed=true] { box-shadow: inset 0 0 0 3px #ffdc58; border-color: #fff; color: #fff599; }
+.stage .red { background: #bb1128; }
+.stage .black { background: #121218; }
+.stage .green { background: #08804c; }
+.layout button:is(.red,.black,.green) {
+  background-image: url('../../shared/art/felt-green.webp'); background-size: 128px;
+  background-blend-mode: luminosity;
+}
+.layout button.black { background-blend-mode: multiply; }
+.layout [aria-pressed=true] { box-shadow: inset 0 0 0 3px #ffdc58; border-color: #fff; color: #ffed86; }
+.layout [aria-pressed=true]::after {
+  content: ''; position: absolute; top: 2px; right: 2px;
+  width: min(20%, 1.2rem); aspect-ratio: 1; border-radius: 50%;
+  background: url('../../shared/art/chip-500.webp') center/contain; box-shadow: 0 1px 2px #000;
+}
 .layout .landed { text-decoration: underline; }
 @media (max-height: 690px) {
-  .stage { grid-template-rows: minmax(0, 1fr) 42px 60%; }
-  .disc b { display: none; }
+  .stage { grid-template-rows: minmax(0, 1fr) 38px 54%; }
 }

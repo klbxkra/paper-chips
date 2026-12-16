@@ -12,7 +12,7 @@
 // Other apps can share this web address, so only ever touch caches with our prefix
 // (the app's first name, kept so old copies still get cleaned up).
 const CACHE_PREFIX = 'tambayan-casino-';
-const CACHE_NAME = `${CACHE_PREFIX}v5`;
+const CACHE_NAME = `${CACHE_PREFIX}v6`;
 const NETWORK_TIMEOUT_MS = 4000;
 
 const FILES = [
@@ -121,6 +121,8 @@ const FILES = [
   './shared/art/king-1.webp',
   './shared/art/king-2.webp',
   './shared/art/king-3.webp',
+  './shared/art/marquees.webp',
+  './shared/art/materials.webp',
   './shared/art/menu-blackjack.webp',
   './shared/art/menu-classic-slot.webp',
   './shared/art/menu-color-game.webp',
@@ -128,9 +130,11 @@ const FILES = [
   './shared/art/queen-1.webp',
   './shared/art/queen-2.webp',
   './shared/art/queen-3.webp',
+  './shared/art/reel-symbols.webp',
   './shared/audio.js',
   './shared/backup.js',
   './shared/bets.js',
+  './shared/cabinet.css',
   './shared/cards.js',
   './shared/casino.css',
   './shared/device.js',
@@ -143,6 +147,7 @@ const FILES = [
   './shared/nine.css',
   './shared/nine.js',
   './shared/pages.css',
+  './shared/reel-art.js',
   './shared/reels.css',
   './shared/reels.js',
   './shared/rng.js',
@@ -155,6 +160,8 @@ const FILES = [
   './shared/toast.js',
   './shared/update.js',
   './shared/wallet.js',
+  './shared/wheel.css',
+  './shared/wheel.js',
   './stats.html',
 ];
 

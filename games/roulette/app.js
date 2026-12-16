@@ -1,3 +1,4 @@
+import { wheelEl } from '../../shared/wheel.js';
 import { audio } from '../../shared/audio.js';
 import { t } from '../../shared/i18n.js';
 import { startRound } from '../../shared/round.js';
@@ -8,18 +9,17 @@ import { STRINGS } from './strings.js';
 const game = startRound('roulette', STRINGS, 'round.spin');
 const name = value => /^[a-z]+$/.test(value) ? t(`rou.${value}`) : String(value);
 game.stage.innerHTML = `
-  <div class="track"><div class="wheel"><div class="disc"></div><strong>✦</strong></div></div>
+  <div class="track"><strong></strong></div>
   <div class="tabs"><button>${t('rou.groups')}</button><button>${t('rou.numbers')}</button></div>
   <div class="layout"></div>`;
 const [track, tabs, layout] = game.stage.children;
-const disc = track.querySelector('.disc');
+const wheel = wheelEl();
+track.prepend(wheel);
+const disc = wheel.querySelector('.disc');
+const hub = wheel.querySelector('.hub');
+const orbit = wheel.querySelector('.orbit');
+const ball = orbit.firstElementChild;
 const result = track.querySelector('strong');
-for (const [i, n] of WHEEL.entries()) {
-  const label = document.createElement('b');
-  label.textContent = n;
-  label.style.transform = `rotate(${i * 360 / 37}deg)`;
-  disc.append(label);
-}
 
 let bet = null;
 function select(value) {
@@ -56,13 +56,31 @@ game.play(async stake => {
   const n = spin();
   await game.settle(stake * multiple(bet, n), async () => {
     game.say(t('round.spinning'));
-    audio.play('chip');
-    result.textContent = '✦';
-    const stop = -WHEEL.indexOf(n) * 360 / 37;
-    angle = (Math.ceil(angle / 360) + 4) * 360 + stop;
-    disc.style.transitionDuration = `${motion(1700)}ms`;
-    disc.style.transform = `rotate(${angle}deg)`;
-    await wait(1700);
+    result.textContent = '';
+    layout.querySelector('.landed')?.classList.remove('landed');
+    const stop = -WHEEL.indexOf(n) * 360 / WHEEL.length;
+    const duration = motion(2550);
+    if (duration > 120) {
+      // The rotor coasts clockwise. The ball runs the other way, drops
+      // inward and moves with its pocket for the final few degrees.
+      const coast = { duration, easing: 'cubic-bezier(.16,.49,.29,1)' };
+      const rotation = [angle, 1440 + stop].map(a => ({ transform: `rotate(${a}deg)` }));
+      for (const el of [disc, hub]) el.animate(rotation, coast);
+      orbit.animate([
+        { transform: 'rotate(0deg)', easing: 'cubic-bezier(.3,.52,.54,1)' },
+        { transform: 'rotate(-1446deg)', offset: .84 },
+        { transform: 'rotate(-1440deg)' },
+      ], { duration });
+      ball.animate([
+        { top: '6.7%' }, { top: '6.7%', offset: .65 }, { top: '20.6%', offset: .76 },
+        { top: '15.8%', offset: .8 }, { top: '19.4%', offset: .84 }, { top: '19.4%' },
+      ], { duration });
+      audio.play('chip');
+    }
+    angle = stop;
+    for (const el of [disc, hub]) el.style.transform = `rotate(${angle}deg)`;
+    ball.style.top = '19.4%';
+    await wait(duration);
     result.textContent = n;
     result.className = color(n);
     audio.play('cardFlip');

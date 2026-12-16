@@ -21,7 +21,7 @@ function show(s) {
   const marks = new Set(s?.marked || [0]);
   const winning = line(preview, marks);
   calls.innerHTML = balls.length ? balls.slice(-5).map(n =>
-    `<b>${letters[Math.floor((n - 1) / 15)]}${n}</b>`).join('') : t('bingo.ready');
+    `<b class="ball-${Math.floor((n - 1) / 15)}"><span>${letters[Math.floor((n - 1) / 15)]}${n}</span></b>`).join('') : t('bingo.ready');
   preview.forEach((n, i) => {
     const b = grid.children[i + 5];
     b.textContent = n || '★';

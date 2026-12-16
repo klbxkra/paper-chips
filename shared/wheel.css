@@ -1,0 +1,42 @@
+.wheel {
+  position: relative; aspect-ratio: 1; border-radius: 50%; container-type: inline-size;
+  background: radial-gradient(circle, #0000 61%, #230a0077 65%, #ffe8afaa 66%, #ffd18033 67%, #220902aa 70%),
+    var(--walnut);
+  box-shadow: 0 1px 0 #c79249, 0 4px 3px #1b0804, 0 6px 12px #000b, inset 0 1px 1px #ffe0b2;
+}
+.bowl {
+  position: absolute; inset: 5%; border-radius: 50%; background: #251309;
+  box-shadow: inset 0 0 0 1.3cqw #b78843, inset 0 0 0 1.6cqw #fff8da, inset 0 0 3cqw 3cqw #080202;
+}
+.bowl::before {
+  content: ''; position: absolute; inset: 4%; border-radius: 50%;
+  background: repeating-conic-gradient(#f2d398 0deg 2deg, transparent 2deg 30deg);
+  mask-image: radial-gradient(closest-side, transparent 93%, black 93%);
+}
+.disc { position: absolute; inset: 6%; width: 88%; height: 88%; }
+.hub {
+  position: absolute; inset: 27%; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 39% 24%, #fff3be55, #ffe7b51a 38%, #28060099 65%, #ffc88488 77%), var(--walnut);
+  box-shadow: inset 0 0 0 1px #ffc065, inset 0 0 0 1.6cqw #300a0680, inset 0 0 0 2cqw #f9ce7788;
+}
+.hub i {
+  position: absolute; width: 70%; height: 10%; border-radius: 3cqw;
+  background: linear-gradient(#754318, #fff6b3 32%, #c28439 63%, #351a0c);
+  box-shadow: 0 1cqw 1cqw #0009;
+}
+.hub i:first-child { transform: rotate(35deg); }
+.hub i:nth-child(2) { transform: rotate(125deg); }
+.hub::after, .hub i::before, .hub i::after {
+  content: ''; position: absolute; width: 6cqw; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, white 5%, #ffdf8a 17%, #a85e16 48%, #482509 65%, #e2a951 78%);
+  box-shadow: 0 1cqw 1cqw #0009;
+}
+.hub i::before, .hub i::after { top: -.7cqw; left: -1cqw; }
+.hub i::after { left: auto; right: -1cqw; }
+.hub::after { width: 12cqw; border: 1px solid #ffc981; }
+.orbit { position: absolute; inset: 0; }
+.orbit i {
+  position: absolute; top: 6.7%; left: 47.6%; width: 4.8%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 33% 25%, white 12%, #fffdee 31%, #cbbda5 66%, #625747);
+  box-shadow: 0 1px 2px #000, 0 0 2px #391401;
+}

@@ -23,6 +23,7 @@ game.stage.innerHTML = `
   <div class="seat dealer"><div class="seat-top"><span>${t('bj.dealer')}</span><span class="sum"></span></div><div class="cards is-empty"></div></div>
   <svg class="words" viewBox="0 0 400 56" aria-hidden="true">
     <defs><path id="arc-a" d="M4 6Q200 44 396 6"/><path id="arc-b" d="M24 32Q200 66 376 32"/></defs>
+    <path class="rule" d="M10 -13 Q200 19 390 -13 M10 39 Q200 77 390 39"/>
     <text font-size="21"><textPath href="#arc-a" startOffset="50%">${t('bj.feltPays')}</textPath></text>
     <text class="small" font-size="14"><textPath href="#arc-b" startOffset="50%">${t('bj.feltDealer')}</textPath></text>
   </svg>

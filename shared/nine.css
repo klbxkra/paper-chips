@@ -1,24 +1,33 @@
 .stage {
-  display: flex; flex-direction: column; gap: .4rem; padding: .45rem;
-  border-radius: 1rem; border: 2px solid var(--gold-line);
-  background: #0c4234 url('./art/felt-green.webp') center/cover;
-  box-shadow: inset 0 0 2.2rem #000a;
+  --cloth: url('./art/felt-green.webp');
+  display: flex; flex-direction: column; gap: .4rem; padding: .53rem;
+  border-radius: 1rem 1rem 1.7rem 1.7rem; border: .34rem solid transparent;
+  background: radial-gradient(ellipse at 42% 36%, #fff1, #00121178 68%, #0009) padding-box,
+    var(--cloth) center / 130px padding-box,
+    linear-gradient(#fff2, transparent 5% 95%, #0007) border-box, var(--walnut) border-box;
+  box-shadow: inset 0 0 0 1.5px #e3b265, 0 0 0 1px #a36624, inset 0 0 .8rem #0008, 0 5px 9px #000b;
 }
 .nine-table { flex: 1; min-height: 0; display: grid; grid-template-rows: 1fr 1fr; container-type: size; }
 .nine-seat {
-  --card-w: min(32cqh, 20cqw, 7rem);
-  display: flex; align-items: center; gap: 1.5cqw; padding: 0 2%;
-  text-align: center; font-weight: 850; font-size: min(5.3cqw, 1.2rem);
+  --card-w: min(31cqh, 20cqw, 7rem);
+  display: flex; align-items: center; gap: 1.4cqw; padding: 0 1%;
+  text-align: center; font: 700 min(5.2cqw, 1.2rem) Georgia, serif;
 }
-.nine-seat + .nine-seat { border-top: 1px dashed #ffc85799; }
-.nine-seat > div:first-child { width: 30%; text-shadow: 0 2px 3px #000; }
+.nine-seat + .nine-seat { border-top: 3px double #f3ca7a99; }
+.nine-seat:has(.card:last-child:nth-child(3)) {
+  --card-w: min(30cqh, 25cqw, 7rem);
+}
+.nine-seat:has(.card:last-child:nth-child(3)) > .card:nth-child(2) { margin-left: 6%; }
+.nine-seat > .card:last-child:nth-child(3) { rotate: 3deg; }
+.nine-seat > div:first-child { width: 30%; color: #ffebbf; text-shadow: 0 1px 3px #000; }
 .nine-seat strong {
-  display: block; margin: .15rem auto; width: 1.6em; line-height: 1.4;
-  border-radius: 30%; background: #031323ab; border: 1px solid #fff9;
-  font-size: min(8cqw, 16cqh); color: #fff;
+  display: block; margin: .15rem auto; width: 1.8em; line-height: 1.38;
+  border-radius: 1em; background: #031323b3; border: 1px solid #fff9;
+  font-size: min(8cqw, 16cqh); color: #fff; font-family: var(--sans);
 }
 .nine-seat.leader strong { border-color: #ffedac; background: #9b5402; }
-.banker .card { transform: rotate(3deg); }
-.player .card { transform: rotate(-3deg); }
-.nine-seat .card:last-child:nth-child(4) { animation: slide-card .23s ease-out; }
-@keyframes slide-card { from { transform: translateY(-15%); opacity: 0; } }
+.nine-seat .card:nth-child(2) { rotate: -3deg; }
+.nine-seat .card:nth-child(3) { rotate: 2deg; }
+.nine-seat .card:nth-child(4) { animation: slide-card .24s ease-out; rotate: 4deg; }
+.nine-seat .card.is-back + .is-back { margin-left: -1.5cqw; }
+@keyframes slide-card { from { transform: translateY(-35%); opacity: 0; } }

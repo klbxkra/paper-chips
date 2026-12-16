@@ -1,6 +1,6 @@
 import { audio } from '../../shared/audio.js';
 import { cardEl } from '../../shared/cards.js';
-import { t } from '../../shared/i18n.js';
+import { chips, t } from '../../shared/i18n.js';
 import { startRound } from '../../shared/round.js';
 import { wait } from '../../shared/shell.js';
 import { deal, draw, valid, rank, HANDS, PAY } from './engine.js';
@@ -9,9 +9,17 @@ import { STRINGS } from './strings.js';
 const game = startRound('video-poker', STRINGS, 'round.deal');
 const name = i => t(`vp.${HANDS[i]}`);
 game.stage.innerHTML = `<div class="prizes">${PAY.map((pay, i) =>
-  i ? `<div data-rank="${i}"><span>${name(i)}</span><b>${pay}×</b></div>` : '').reverse().join('')}</div>
+  i ? `<div data-rank="${i}"><span>${name(i)}</span><b>${pay}×</b><strong></strong></div>` : '').reverse().join('')}</div>
   <div class="poker-cards"></div>`;
 const row = game.stage.lastElementChild;
+// Like a cabinet pay glass, show the prize for the stake on the meter.
+function showPayouts() {
+  for (const item of game.stage.firstElementChild.children) {
+    item.querySelector('strong').textContent = chips(PAY[Number(item.dataset.rank)] * game.bet);
+  }
+}
+game.controls.querySelector('.stepper').addEventListener('click', showPayouts);
+window.addEventListener('tambayan:wallet', () => queueMicrotask(showPayouts));
 let hand = game.restore(valid);
 function render(cards, held = []) {
   const index = cards.includes(null) ? 0 : rank(cards);
@@ -45,6 +53,7 @@ function showDeal() {
   game.button.textContent = t('round.draw');
   game.say(t('vp.choose'));
 }
+showPayouts();
 if (hand) showDeal();
 else {
   render(Array(5).fill(null));
@@ -68,4 +77,6 @@ game.play(async bet => {
     audio.play('cardFlip');
     render(result.cards);
   }, result.index ? name(result.index) : '');
+  // The next bet can drop to a lower level after a loss.
+  requestAnimationFrame(showPayouts);
 });

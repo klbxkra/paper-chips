@@ -1,5 +1,6 @@
 /** PAPER CHIPS — Menu screen */
 import { audio } from './audio.js';
+import { wheelEl } from './wheel.js';
 import { cardEl } from './cards.js';
 import { GAMES, nameKey } from './games.js';
 import { LANGS, getLang, setLang, t } from './i18n.js';
@@ -13,12 +14,11 @@ document.getElementById('wallet').append(createWalletBar().el);
 function artwork(id) {
   const cards = { baccarat: [12, 21], 'video-poker': [10, 23, 36], 'lucky-9': [3, 17] }[id];
   const balls = { bingo: ['B7', 'O72', 'G55'], keno: [12, 80, 23] }[id];
-  const fruit = { 'parol-nights': ['parol'], 'fruit-falls': ['kalamansi', 'mango'] }[id];
+  if (['classic-slot', 'fruit-falls', 'parol-nights'].includes(id)) return '<div class="top-glass" aria-hidden="true"></div>';
   let art;
   if (cards) art = cards.map(c => cardEl(c).outerHTML).join('');
   else if (balls) art = balls.map(n => `<i>${n}</i>`).join('');
-  else if (fruit) art = fruit.map(s => `<img src="./games/classic-slot/art/${s}.webp" alt="">`).join('');
-  else if (id === 'roulette') art = '<i class="mini-wheel"></i>';
+  else if (id === 'roulette') art = '<div class="wheel-holder"></div>';
   else return `<img src="./shared/art/menu-${id}.webp" width="300" height="300" alt="">`;
   return `<div class="poster-art" aria-hidden="true">${art}</div>`;
 }
@@ -28,6 +28,8 @@ document.getElementById('games').innerHTML = GAMES.map(({ id }) => `
     ${artwork(id)}
     <span><b>${t(nameKey(id))}</b><small data-game="${id}">${t(`about.${id}`)}</small></span>
   </a>`).join('');
+
+document.querySelector('.wheel-holder').append(wheelEl());
 
 // Make it easy to find the hand that is still holding chips on the table.
 window.addEventListener('pageshow', () => {
